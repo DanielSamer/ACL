@@ -16,14 +16,18 @@ How it works
       best - second < MARGIN            (too close between two intents).
 * Out of scope is NEVER decided by similarity alone (PDF rule). It needs a rule:
       explicit out-of-scope rule, or no F1 term at all  -> out_of_scope
+      option C - RULE + SIMILARITY must BOTH agree:
+        the question contains no 'answerable' word (asks for nothing the graph stores)
+        AND it is not close to any supported question (best in-scope score < REFUSE_SCORE,
+        or the nearest examples are the out_of_scope ones)  -> out_of_scope
       nearest intent is out_of_scope but no rule fired  -> ask to rephrase
 * Follow-ups use the same shared rule as approach 1 (keep the cached intent).
 """
 import numpy as np
 
 from intent_common import (OK, OUT_OF_SCOPE, REPHRASE, IntentResult, explicit_oos,
-                           has_f1_signal, is_followup, mask_entities, normalize,
-                           resolve_followup)
+                           has_answerable_cue, has_f1_signal, is_followup, mask_entities,
+                           normalize, resolve_followup)
 from intent_examples import EXAMPLES
 from intent_rules import keyword_scores
 
@@ -35,18 +39,22 @@ MODEL_NAME = "BAAI/bge-small-en-v1.5"
 # intents, so the tuned MIN_SCORE sits at the bottom of the grid.
 MIN_SCORE = 0.30
 MARGIN = 0.01
+# Option C: below this best IN-SCOPE similarity, a question with no answerable word is
+# refused. Tuned by leave-one-out on the examples (eval_intents.py -> tune_refuse()).
+REFUSE_SCORE = 0.76
 
 
 class EmbeddingClassifier:
     name = "embedding"
 
     def __init__(self, model=None, min_score=MIN_SCORE, margin=MARGIN, examples=EXAMPLES,
-                 model_name=MODEL_NAME, use_mask=True):
+                 model_name=MODEL_NAME, use_mask=True, refuse_score=REFUSE_SCORE):
         if model is None:
             from sentence_transformers import SentenceTransformer
             model = SentenceTransformer(model_name)
         self.model = model
         self.use_mask = use_mask
+        self.refuse_score = refuse_score
         self.min_score = min_score
         self.margin = margin
         self.labels, texts = [], []
@@ -101,11 +109,30 @@ class EmbeddingClassifier:
         if is_followup(norm, intent_named):
             return resolve_followup(cached_intent, "rule gate")
 
-        if not has_f1_signal(norm):
+        if not has_f1_signal(norm, message):
             return IntentResult("out_of_scope", OUT_OF_SCOPE, "rule gate: no Formula 1 term found")
 
         vec = self.embed([message])[0]
-        return self.decide(self.intent_scores(vec))
+        scores = self.intent_scores(vec)
+        refused = self.unanswerable(norm, scores)
+        if refused:
+            return refused
+        return self.decide(scores)
+
+    def unanswerable(self, norm: str, scores: dict) -> IntentResult | None:
+        """Option C: refuse only when the RULE and the SIMILARITY both say 'unanswerable'."""
+        if has_answerable_cue(norm):
+            return None
+        in_scope = {k: v for k, v in scores.items() if k != "out_of_scope"}
+        best_in = max(in_scope.values())
+        nearest_oos = max(scores, key=scores.get) == "out_of_scope"
+        if best_in < self.refuse_score or nearest_oos:
+            why = ("nearest examples are out-of-scope ones" if nearest_oos
+                   else f"best in-scope similarity {best_in:.2f} < {self.refuse_score}")
+            return IntentResult("out_of_scope", OUT_OF_SCOPE,
+                                f"rule + similarity: asks for nothing the graph stores, and {why}",
+                                {k: round(v, 3) for k, v in scores.items()})
+        return None
 
 
 if __name__ == "__main__":

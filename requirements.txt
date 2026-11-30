@@ -5,3 +5,5 @@ scikit-learn
 numpy
 pandas
 matplotlib
+# Step 3 - entity extraction (gazetteer built from the graph)
+neo4j

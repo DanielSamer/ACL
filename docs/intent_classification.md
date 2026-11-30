@@ -4,15 +4,17 @@
 
 | Method | Accuracy | Coverage (answered) | Accuracy when answered | Asked to rephrase | Wrong answers | Latency |
 |---|---|---|---|---|---|---|
-| Rule-based | 83.0% | 100% | 83.0% | 0 | 16 | 0.2 ms |
-| **Embedding (bge-small + masking), deployed** | **92.6%** | **95.7%** | **96.7%** | **4** | **3** | ~29 ms |
+| Rule-based | 84.3% | 100% | 84.3% | 0 | 17 | 0.2 ms |
+| **Embedding (bge-small + masking + option C), deployed** | **93.5%** | **96.3%** | **97.1%** | **4** | **3** | ~20 ms |
 
-The test set has **94 questions**: 10 intents × 8 questions (9 for `driver_performance`, 10 for
-`out_of_scope`), plus 11 follow-up turns. Asking the user to rephrase counts as **wrong** in the
+The test set has **108 questions**: 10 intents × 8 questions (more for some), 20 `out_of_scope` questions
+(10 of them unanswerable F1 questions, added for option C), 11 follow-up turns, and 4 historic-driver
+questions (added for the name fix, section 9). Asking the user to rephrase counts as **wrong** in the
 accuracy column.
 
 Re-run: `.venv/Scripts/python eval/eval_intents.py`. Outputs are in `eval/results/`
-(`confusion_*.png/csv`, `intent_predictions.csv`, `intent_summary.csv`, `threshold_tuning.csv`).
+(`confusion_*.png/csv`, `intent_predictions.csv`, `intent_summary.csv`, `threshold_tuning.csv`,
+`refuse_tuning.csv`).
 
 ---
 
@@ -109,3 +111,70 @@ another +7.5 points.
   has a margin of 0.001 between qualifying_grid and race_circuit_facts, so the assistant asks the
   user to rephrase. Adding more example phrasings for grid gains would make the margin clearer.
 * The rule-based classifier is kept only for the comparison in the report (`eval/eval_intents.py`).
+
+---
+
+## 8. Refusing F1 questions the graph cannot answer (option C)
+
+**Problem:** the PDF (2.a, 5) says *questions the graph cannot answer* must be refused. Our named-topic
+rules only caught the topics they listed (standings, tyres, …). Unlisted ones were routed to a template:
+"Tell me about the history of Ferrari" went to `constructor_performance` (similarity 0.81).
+The embedding may not refuse on its own (1.a: *"not out of scope by similarity alone"*).
+
+**Fix: refuse only when a RULE and the SIMILARITY both agree** (`intent_embed.unanswerable`):
+1. **Rule:** the question contains none of the *answerable words*, i.e. words that ask for something the
+   Milestone 2 graph stores (points, wins, podium, finish, grid, pole, Q3, pit stop, fastest lap,
+   retirement, races held, where/country, champion, changed teams, compare…). The list is derived from
+   the schema properties and our examples (`intent_common._ANSWERABLE_PATTERNS`).
+2. **Similarity:** the best in-scope similarity is below `REFUSE_SCORE`, or the nearest examples are
+   out-of-scope examples.
+
+Both must hold, so a refusal always has rule evidence. Unusual wordings of real questions ("How
+**dependable** were Haas cars?") are still answered, because they are close to an intent.
+
+**Tuning (examples only, leave-one-out):** 10 unanswerable F1 example phrasings were added to the
+out-of-scope examples (history, design, horsepower, regulations, fans, weight, tickets, …).
+`REFUSE_SCORE` = **0.76** refuses 10/10 of them and wrongly refuses **0/108** in-scope examples
+(`eval/results/refuse_tuning.csv`).
+
+**Test:** 10 new unanswerable F1 questions, worded differently from the examples (ids 95–104).
+
+| | Before (94 questions) | After (104 questions) |
+|---|---|---|
+| Unanswerable F1 questions refused (embedding) | not measured; probes such as "history of Ferrari" were **answered** | **10/10** |
+| "Most talented F1 driver ever?" (#78) | rephrase | **refused** |
+| Wrong refusals of in-scope test questions | 0 | **0** |
+| Embedding accuracy | 92.6% | **94.2%** |
+
+**Known limits**
+* "How fast is an F1 car?" is refused only just (best similarity 0.75 vs threshold 0.76).
+* The named-topic rule "top speed" still wrongly refuses "top speed of the fastest lap", which the graph
+  *can* answer (`fastestLapSpeed`). This is a separate fix (problem 3c).
+
+---
+
+## 9. Names from the knowledge graph (fix for wrong refusals)
+
+**Problem:** the "is this about F1?" rule and the entity masking used a short hand-written name list
+(`f1_lexicon.py`), written in Step 2 before the graph was available. It recognised only **128 of the
+861** drivers in the graph, so "How did **Brambilla** do in 1975?" was **refused** (no F1 word found),
+although the graph has his 78 races. Masking also missed those names.
+
+**Fix:** both now use the names Step 3 already builds from the graph (`data/gazetteer.json`: 861 drivers,
+212 constructors, 77 circuits + aliases). `f1_lexicon.py` stays only as a fallback.
+Names that are ordinary English words ("Speed", "Driver", "Hill", "March", "Era", "Point", "Fair") only
+count with a capital letter, and not as the first word of a sentence, so "What speed is light?" or
+"Is it fair to say…" are not taken as F1 (`gazetteer.COMMON_WORDS`, reviewed by hand from the real
+name list). Accents are handled ("Gené").
+
+| | Before | After |
+|---|---|---|
+| Real drivers recognised as F1 | 128 / 861 | **861 / 861** |
+| "How did Brambilla do in 1975?" | refused | `driver_performance` |
+| "What were Jo Siffert's results?" | refused | answered / rephrase (no wrong refusal) |
+| Historic-driver test questions (#105–108) refused | 2 / 4 (#105, #106) | **0 / 4** |
+| Embedding accuracy on the previous 104 questions | 94.2% | 94.2% (no regression) |
+
+**Also fixed (Step 3 bug found here):** the Imola circuit "Autodromo Enzo e Dino **Ferrari**" produced the
+short alias "ferrari", so "How many points did Ferrari score?" found the *circuit*. Short circuit aliases
+can no longer take a team's or a driver's name.

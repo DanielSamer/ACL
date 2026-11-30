@@ -17,7 +17,7 @@ How it works
 """
 import re
 
-from intent_common import (DRIVER_RE, FOLLOWUP, OK, OUT_OF_SCOPE, TEAM_RE, IntentResult,
+from intent_common import (FOLLOWUP, OK, OUT_OF_SCOPE, IntentResult, name_found,
                            explicit_oos, has_f1_signal, is_followup, normalize,
                            resolve_followup)
 
@@ -152,12 +152,12 @@ def keyword_scores(norm: str) -> dict:
     return scores
 
 
-def add_name_boosts(norm: str, scores: dict) -> dict:
+def add_name_boosts(norm: str, scores: dict, raw: str | None = None) -> dict:
     s = dict(scores)
     if s["driver_performance"] or s["constructor_performance"]:
-        if DRIVER_RE.search(norm) or PRONOUN_DRIVER_RE.search(norm):
+        if name_found(norm, "driver", raw) or PRONOUN_DRIVER_RE.search(norm):
             s["driver_performance"] += 1
-        if TEAM_RE.search(norm) or PRONOUN_TEAM_RE.search(norm):
+        if name_found(norm, "team", raw) or PRONOUN_TEAM_RE.search(norm):
             s["constructor_performance"] += 3
     return s
 
@@ -177,10 +177,10 @@ class RuleClassifier:
         if is_followup(norm, intent_named):
             return resolve_followup(cached_intent, "rule")
 
-        if not has_f1_signal(norm):
+        if not has_f1_signal(norm, message):
             return IntentResult("out_of_scope", OUT_OF_SCOPE, "rule: no Formula 1 term found")
 
-        scores = add_name_boosts(norm, scores)
+        scores = add_name_boosts(norm, scores, message)
         best = max(scores.values())
         if best <= 0:
             return IntentResult("out_of_scope", OUT_OF_SCOPE,

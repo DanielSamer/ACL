@@ -38,6 +38,7 @@ def normalize(text: str) -> str:
     text = unicodedata.normalize("NFKD", text)
     text = "".join(c for c in text if not unicodedata.combining(c))
     text = text.lower().replace("’", "'").replace("‘", "'")
+    text = text.replace("–", "-").replace("—", "-")      # en/em dash: 2014–2021
     text = re.sub(r"[^a-z0-9'\-\s\.\?]", " ", text)
     return re.sub(r"\s+", " ", text).strip()
 
@@ -48,11 +49,76 @@ def _alternation(words):
 
 
 F1_TERM_RE = re.compile(_alternation(F1_TERMS))
-DRIVER_RE = re.compile(_alternation(DRIVERS))
-TEAM_RE = re.compile(_alternation(CONSTRUCTORS))
-CIRCUIT_RE = re.compile(_alternation(CIRCUITS))
 NON_F1_RE = re.compile(_alternation(NON_F1_TERMS))
 YEAR_RE = re.compile(r"\b(19[5-9]\d|20\d\d)\b")
+
+# --- names: from the knowledge graph -----------------------------------------
+# Driver / team / circuit names come from data/gazetteer.json, built from the Neo4j graph
+# (861 drivers, 212 constructors, 77 circuits + aliases), the same names Step 3 uses.
+# The short lists in f1_lexicon.py are only a fallback if the gazetteer cannot be loaded.
+# Names that are ordinary English words ('Speed', 'Hill', 'Era') only count when written
+# with a capital letter and not as the first word of a sentence (gazetteer.COMMON_WORDS).
+_NAMES = None
+_KINDS = ("circuit", "team", "driver")      # masking order: 'red bull ring' is a circuit
+
+
+def _names():
+    global _NAMES
+    if _NAMES is None:
+        kinds = {"driver": set(DRIVERS), "team": set(CONSTRUCTORS), "circuit": set(CIRCUITS)}
+        capital, common = {}, set()
+        try:
+            from gazetteer import COMMON_WORDS, Gazetteer     # lazy: gazetteer imports us
+            g = Gazetteer.load()
+            common = COMMON_WORDS | g.capital_only
+            kmap = {"driver": "driver", "constructor": "team", "circuit": "circuit"}
+            for alias, ents in g.alias_index.items():
+                for k, _ in ents:
+                    if k in kmap:
+                        kinds[kmap[k]].add(alias)
+        except Exception as exc:                              # still works with the fallback
+            print(f"[intent] gazetteer not loaded ({exc}); using the short fallback name lists")
+        for kind in ("driver", "team", "circuit"):        # 'Hill': a driver before the team
+            for w in kinds[kind] & common:
+                capital.setdefault(w, kind)
+        for kind in _KINDS:
+            kinds[kind] -= common
+        regexes = {k: re.compile(_alternation(v)) for k, v in kinds.items()}
+        cap_re = re.compile(r"\b(" + "|".join(re.escape(w.capitalize()) for w in
+                                              sorted(capital, key=len, reverse=True)) + r")\b") \
+            if capital else None
+        _NAMES = (regexes, cap_re, capital)
+    return _NAMES
+
+
+def _strip_accents(text: str) -> str:
+    """'Gené' -> 'Gene', keeping upper/lower case (needed for the capital-letter check)."""
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+
+
+def _capital_spans(raw: str | None) -> list:
+    """Common-word names written as names: 'Speed' mid-sentence counts, 'speed' does not.
+    Returns (start, end, word) on the accent-stripped message."""
+    _, cap_re, _ = _names()
+    if not raw or cap_re is None:
+        return []
+    text = _strip_accents(raw)
+    spans = []
+    for m in cap_re.finditer(text):
+        before = text[:m.start()].rstrip()
+        if before and before[-1] not in ".?!":
+            spans.append((m.start(), m.end(), m.group(1).lower()))
+    return spans
+
+
+def _capital_hits(raw: str | None) -> list:
+    return [w for _, _, w in _capital_spans(raw)]
+
+
+def name_found(norm: str, kind: str, raw: str | None = None) -> bool:
+    """Is there a driver / team / circuit name in the message?"""
+    regexes, _, capital = _names()
+    return bool(regexes[kind].search(norm)) or any(capital[w] == kind for w in _capital_hits(raw))
 
 
 def mask_entities(text: str) -> str:
@@ -62,18 +128,22 @@ def mask_entities(text: str) -> str:
     Without this, the embedding model matched on names/years instead of on the
     question type (leave-one-out accuracy 37-54% -> 68-77%, see docs/intent_classification.md).
     """
-    n = normalize(text)
+    regexes, _, capital = _names()
+    raw = _strip_accents(text)
+    for start, end, w in reversed(_capital_spans(text)):      # replace THAT occurrence only
+        raw = raw[:start] + f" {capital[w]} " + raw[end:]
+    n = normalize(raw)
     n = YEAR_RE.sub(" year ", n)
-    n = CIRCUIT_RE.sub(" circuit ", n)      # before teams: 'red bull ring' is a circuit
-    n = TEAM_RE.sub(" team ", n)
-    n = DRIVER_RE.sub(" driver ", n)
+    for kind in _KINDS:
+        n = regexes[kind].sub(f" {kind} ", n)
+    n = re.sub(r"\s+", " ", n).strip()
     n = re.sub(r"\b(driver|team|circuit|year)( \1\b)+", r"\1", n)   # 'driver driver' -> 'driver'
-    return re.sub(r"\s+", " ", n).strip()
+    return n
 
 
-def has_f1_signal(norm: str) -> bool:
-    return bool(F1_TERM_RE.search(norm) or DRIVER_RE.search(norm)
-                or TEAM_RE.search(norm) or CIRCUIT_RE.search(norm))
+def has_f1_signal(norm: str, raw: str | None = None) -> bool:
+    """RULE: an F1 word, or a driver / team / circuit name from the graph."""
+    return bool(F1_TERM_RE.search(norm)) or any(name_found(norm, k, raw) for k in _KINDS)
 
 
 # F1 questions whose data is NOT in the Milestone 2 graph
@@ -103,6 +173,50 @@ def explicit_oos(norm: str) -> str | None:
     return None
 
 
+# --- answerable words (option C) --------------------------------------------
+# Words that ask for something the Milestone 2 graph STORES. Source: the schema's
+# node properties and what our 8 question types return:
+#   Result   : points, position/positionOrder (finish, won, podium), grid, laps, status
+#              (finished / retired / DNF / reliability), fastestLap/rank/fastestLapTime/Speed
+#   Qualifying: position (pole), q1/q2/q3
+#   PitStop  : stop, lap, duration
+#   Race     : year, round, name, date (races held, calendar, first/last race)
+#   Circuit  : name, location, country (where, located)
+#   Driver   : nationality, dob;  Constructor: team a driver drove for (changed teams)
+# A question that contains NONE of these asks for data the graph does not hold.
+_ANSWERABLE_PATTERNS = [
+    r"\bpoints?\b", r"\bscor(e|ed|er|es|ing)\b", r"\bwins?\b", r"\bwon\b", r"\bwinners?\b",
+    r"\bvictor(y|ies)\b", r"\bpodiums?\b", r"\btop[- ]?(three|3|ten|10)\b", r"\bfirst place\b",
+    r"\bfinish(ed|es|ing)?\b", r"\bpositions?\b", r"\bplaces?\b", r"\bplaced\b", r"\bresults?\b",
+    r"\bclassif(ied|ication)\b", r"\bstarts?\b", r"\bstarted\b", r"\bentries\b", r"\bentered\b",
+    r"\bcareer\b", r"\baverage\b", r"\brecord\b", r"\bdebut\b", r"\bhow many\b", r"\bhow often\b",
+    r"\bgrid\b", r"\bgained\b", r"\blost\b", r"\bpoles?\b", r"\bqualif", r"\bquali\b", r"\bq[123]\b",
+    r"\bpit", r"\bstop(s|ped|ping)?\b", r"\bbox(ed)?\b", r"\bstationary\b",
+    r"\b(fastest|quickest|best)( race)?[- ]lap",
+    r"\blap (record|time|speed)s?\b", r"\blaps\b",
+    r"\bretire", r"\bdnfs?\b", r"\breliab", r"\bdependab", r"\bfailures?\b", r"\bmechanical\b",
+    r"\bcrash", r"\baccidents?\b", r"\bcollisions?\b",
+    r"\bheld\b", r"\bhosted\b", r"\bstaged\b", r"\bcalendar\b", r"\brounds?\b",
+    r"\b(first|last|opening|final) (race|round|grand prix)\b", r"\bopened\b", r"\bseason\b",
+    r"\bwhere (is|was|are|did|does)\b", r"\blocat", r"\bcountry\b", r"\bcity\b",
+    r"\bchampions?(hip)?\b", r"\btitles?\b", r"\bleader\b", r"\btopped\b",
+    r"\b(changed|switched|moved|joined|left) (to )?((a|another|different|new) )*(teams?|constructors?)\b",
+    r"\bdrove for\b", r"\braced\b", r"\bcompeted\b", r"\btook part\b", r"\bline-?up\b",
+    r"\bteammates?\b", r"\bvs\b", r"\bversus\b", r"\bcompar", r"\bahead\b", r"\bbeat\b",
+    r"\bout-?(qualif|scor|perform)", r"\bin front\b", r"\bagainst\b", r"\bstack up\b",
+    r"\bon top\b", r"\bupper hand\b",
+    r"\bpredict", r"\bmodel\b", r"\bchances?\b", r"\bprobability\b", r"\bodds\b", r"\blikely\b", r"\bforecast\b",
+    r"\bnationality\b", r"\bborn\b", r"\bage\b", r"\bhow old\b",
+    r"\bperform", r"\bhow (did|has|have|well)\b", r"\bstats?\b", r"\bstatistics\b",
+]
+ANSWERABLE_RE = re.compile("|".join(_ANSWERABLE_PATTERNS))
+
+
+def has_answerable_cue(norm: str) -> bool:
+    """RULE: does the question ask for something the graph stores?"""
+    return bool(ANSWERABLE_RE.search(norm))
+
+
 # --- follow-ups -------------------------------------------------------------
 _FOLLOWUP_CUE_RE = re.compile(
     r"^(and|what about|how about|and what about|what of|same (for|but|with)|now|then|"
@@ -123,8 +237,7 @@ def is_followup(norm: str, intent_named: bool) -> bool:
     content = [t for t in re.findall(r"[a-z0-9']+", norm) if t not in _STOPWORDS]
     short = len(content) <= 3
     return bool(_FOLLOWUP_CUE_RE.search(norm)) or (short and (
-        YEAR_RE.search(norm) or DRIVER_RE.search(norm) or TEAM_RE.search(norm)
-        or CIRCUIT_RE.search(norm)))
+        YEAR_RE.search(norm) or any(name_found(norm, k) for k in _KINDS)))
 
 
 def resolve_followup(cached_intent: str | None, reason_prefix: str) -> IntentResult:

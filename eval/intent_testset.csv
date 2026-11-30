@@ -93,3 +93,17 @@ id,question,gold_intent,cached_intent,category
 92,How many points did he score in 2019?,driver_performance,driver_performance,followup_new_words
 93,And his poles that year?,qualifying_grid,driver_performance,followup_new_intent
 94,Now Sainz vs Leclerc,head_to_head,driver_performance,followup_new_intent
+95,Give me a short history of the Ferrari team,out_of_scope,,f1_unanswerable
+96,Who was the chief designer of the Red Bull RB19?,out_of_scope,,f1_unanswerable
+97,How fast can a Formula 1 car go?,out_of_scope,,f1_unanswerable
+98,What changed in the 2022 technical regulations?,out_of_scope,,f1_unanswerable
+99,Which F1 driver has the most social media followers?,out_of_scope,,f1_unanswerable
+100,How expensive is an F1 steering wheel?,out_of_scope,,f1_unanswerable
+101,Why is the Monaco Grand Prix considered so glamorous?,out_of_scope,,f1_unanswerable
+102,Who owns the Haas team?,out_of_scope,,f1_unanswerable
+103,What engine does McLaren use these days?,out_of_scope,,f1_unanswerable
+104,Explain what a Formula 1 team principal does,out_of_scope,,f1_unanswerable
+105,How did Brambilla do in 1975?,driver_performance,,historic_driver
+106,What were Jo Siffert's results in 1968?,driver_performance,,historic_driver
+107,How many Grands Prix did Piers Courage start?,driver_performance,,historic_driver
+108,Compare Jacky Ickx and Jo Siffert in 1970,head_to_head,,historic_driver
