@@ -26,18 +26,22 @@ DEFAULT_PATH = os.path.join(HERE, "..", "data", "gazetteer.json")
 FIXTURE_PATH = os.path.join(HERE, "..", "eval", "fixture_gazetteer.json")
 
 # ---------------------------------------------------------------- manual aliases
+# Source: our judgement - common fan nicknames. They only ADD a candidate; an ambiguous
+# result is still asked ('Lewis' = Lewis Hamilton or Jackie Lewis).
 DRIVER_NICKNAMES = {          # alias -> driverRef (adds a candidate, never forces one)
     "lewis": "hamilton", "max": "max_verstappen", "checo": "perez", "kimi": "raikkonen",
     "seb": "vettel", "lando": "norris", "charles": "leclerc", "fernando": "alonso",
     "nando": "alonso", "carlos": "sainz", "george": "russell", "oscar": "piastri",
     "valtteri": "bottas", "danny ric": "ricciardo", "schumi": "michael_schumacher",
 }
+# Source: PDF 1.b gives 'redbull' and 'mercedes amg'; the others are our judgement.
 CONSTRUCTOR_ALIASES = {       # alias -> constructorRef
     "mercedes amg": "mercedes", "merc": "mercedes", "amg": "mercedes",
     "red bull racing": "red_bull", "rbr": "red_bull", "redbull": "red_bull",
     "scuderia ferrari": "ferrari", "aston": "aston_martin", "visa cash app rb": "rb",
     "racing bulls": "rb", "alpha tauri": "alphatauri", "kick sauber": "sauber",
 }
+# Source: PDF 1.b ('a circuit name or city'); the alias choices are our judgement.
 CIRCUIT_ALIASES = {           # alias -> circuitRef
     "cota": "americas", "austin": "americas", "circuit of the americas": "americas",
     "abu dhabi": "yas_marina", "yas marina": "yas_marina", "lusail": "losail",
@@ -52,6 +56,7 @@ CIRCUIT_ALIASES = {           # alias -> circuitRef
     "jeddah": "jeddah", "baku": "baku", "zandvoort": "zandvoort", "imola": "imola",
     "las vegas": "vegas", "vegas": "vegas", "miami": "miami", "suzuka": "suzuka",
 }
+# Source: the graph's race names (races renamed over the years) + our judgement.
 GP_SYNONYMS = {               # user wording -> extra official race names to try
     "brazilian grand prix": ["sao paulo grand prix"],
     "sao paulo grand prix": ["brazilian grand prix"],
@@ -80,6 +85,15 @@ march life token point spirit shadow eagle wolf pacific era bar re ram rae elder
 ensign onyx arrows virgin manor brawn
 fair kent charade
 """.split())
+# Other names for the circuit_country values stored in the graph ('UK', 'USA', 'UAE').
+# Not 'us' (the pronoun) and not 'england' (also the driver Paul England).
+COUNTRY_SYNONYMS = {
+    "UK": ["united kingdom", "britain", "great britain"],
+    "USA": ["united states", "america"],
+    "UAE": ["united arab emirates", "emirates"],
+}
+# Source: our judgement - generic words removed to get a short circuit name
+# ('Autodromo Nazionale di Monza' -> 'monza').
 GENERIC_CIRCUIT_WORDS = set("""circuit circuito autodromo autodromo internacional international
 nazionale di de del do da du la le the of park street raceway speedway grand prix enzo e
 dino""".split())      # NOT 'ring': 'Red Bull Ring' must not shrink to the team 'red bull'
@@ -155,6 +169,12 @@ class Gazetteer:
                           " ".join(w for w in name.split() if w not in GENERIC_CIRCUIT_WORDS)):
                 if short and _clean(short) != name and _clean(short) not in taken:
                     self._add(short, "circuit", c["id"])
+            # Country -> every circuit in it ('Who won in Mexico in 2021?'). A country with
+            # several circuits is narrowed by the season, or the user is asked (session.py).
+            country = c.get("country")
+            for alias in [country] + COUNTRY_SYNONYMS.get(country, []):
+                if alias and _clean(alias) not in taken:
+                    self._add(alias, "circuit", c["id"])
         for r in self.races.values():
             self._add(r["name"], "gp", _clean(r["name"]))
         for user, names in GP_SYNONYMS.items():

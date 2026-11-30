@@ -93,3 +93,13 @@ hand-made **test fixture**.
 
 Tests: `.venv/Scripts/python eval/test_entities.py --real --live` gives 49 fixture checks, 33 checks
 on the real names, and a live conversation through the embedding classifier. **All 82 pass.**
+
+## 7. Fixes from the Section 1 re-audit
+| Bug | Fix |
+|---|---|
+| A full new question ("How many wins did Lewis Hamilton get between 2014 and 2020?") was taken as the answer to a pending "Which Hamilton?" and kept the old question's year | Only short replies (≤ 5 words: "Lewis", "2", "the first one") answer a pending choice |
+| A missing race was filled from the cache even when the message named another year ("Who won in 2021?" after the 1995 Monaco GP reused that race / circuit) | A cached race or circuit is only reused if it fits the message's season and circuit; otherwise the assistant asks |
+| Country names were not recognised ("Who won in Mexico in 2021?") | Countries (and UK/USA/UAE synonyms) map to their circuits; with a season, only circuits that held a race that year are kept ("Italy 2021" → asks Monza or Imola) |
+| "Ferrari" matched the Imola circuit ("Autodromo Enzo e Dino Ferrari") | Short circuit aliases may not take a team's or driver's name |
+
+Tests: `eval/test_entities.py --real --live` gives **88/88** checks.

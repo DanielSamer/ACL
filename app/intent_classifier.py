@@ -6,7 +6,7 @@ similarity alone, and follow-ups keep the cached intent (rule gates in intent_co
 
 The rule-based classifier (intent_rules.py) is NOT used by the app. It exists only
 for the comparison the PDF requires (eval/eval_intents.py).
-Test set (94 questions): rule-based 83.0%, embedding 92.6%. See docs/intent_classification.md.
+Test set (108 questions): rule-based 76.9%, embedding 92.6%. See docs/intent_classification.md.
 """
 from intent_embed import EmbeddingClassifier
 

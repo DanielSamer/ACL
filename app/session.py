@@ -37,6 +37,7 @@ YEAR_SLOTS = ("season", "year_from", "year_to")
 PARAM_NAMES = {"driver": "driverId", "driver2": "driver2Id", "constructor": "constructorId",
                "circuit": "circuitId", "race": "raceId", "season": "season",
                "year_from": "yearFrom", "year_to": "yearTo", "grid": "grid", "quali_pos": "qualiPos"}
+# Source: PDF 1.b ('if a required entity is missing ... ask the user'); wording is ours.
 QUESTIONS = {
     "driver": "Which driver do you mean?",
     "constructor": "Which team (constructor) do you mean?",
@@ -247,6 +248,10 @@ class Session:
         if slot in forced:
             return forced[slot]
         ids = mention.candidates
+        if slot == "circuit" and len(ids) > 1 and ctx[0] is not None and ctx[0] == ctx[1]:
+            # a country or city with several circuits: keep those that held a race that season
+            hosted = [i for i in ids if self.g.races_for(ctx[0], circuit_id=i)]
+            ids = hosted or ids
         if len(ids) > 1 and ctx != (None, None):              # Schumacher + 2021 -> Mick
             active = [i for i in ids if self.g.active(self._table(slot)[i], *ctx)]
             ids = active or ids
@@ -322,7 +327,7 @@ class Session:
         if any(all(have(s) for s in alt) for alt in alts):
             return
         for alt in alts:                                    # rule (c): fill from the cache
-            if all(have(s) or self.cache.get(s) is not None for s in alt):
+            if all(have(s) or self._cache_fits(s, merged) for s in alt):
                 for s in alt:
                     if not have(s):
                         merged[s] = (self.cache[s], "cache")
@@ -338,6 +343,28 @@ class Session:
         raise Clarify(QUESTIONS.get(missing[0], f"Please tell me the {missing[0]}."),
                       missing=missing)
 
+    def _cache_fits(self, slot, merged) -> bool:
+        """Can the cached value fill a missing required slot without contradicting the message?
+        A cached race must match the season / circuit the message names: after
+        'Pit stops at the 1995 Monaco GP', 'Who won in Mexico in 2021?' must NOT reuse
+        the 1995 Monaco race."""
+        val = self.cache.get(slot)
+        if val is None:
+            return False
+        season, src = merged.get("season", (None, None))
+        cached_race = self.g.races.get(self.cache.get("race")) if self.cache.get("race") else None
+        if slot == "race":
+            race = self.g.races[val]
+            circuit, csrc = merged.get("circuit", (None, None))
+            if season is not None and src == "message" and race["year"] != season:
+                return False
+            if circuit is not None and csrc == "message" and race["circuit_id"] != circuit:
+                return False
+        if slot == "circuit" and cached_race and season is not None and src == "message" \
+                and cached_race["year"] != season:
+            return False      # 'Who won in 2021?' after the 1995 Monaco GP -> ask, don't assume Monaco
+        return True
+
     # ---------------------------------------------------------------- clarification replies
     def _choice_question(self, slot, ids, lead):
         opts = "; ".join(f"{n}) {self._label(slot, i)}" for n, i in enumerate(ids, 1))
@@ -345,6 +372,11 @@ class Session:
 
     def _match_choice(self, message, p: Pending):
         text = normalize(message)
+        if len(text.split()) > 5:
+            # A full sentence is a NEW question, not an answer to "Which one do you mean?"
+            # ('How many wins did Lewis Hamilton get between 2014 and 2020?' mentions a
+            # candidate but must be processed as a new question with its own years).
+            return None
         m = re.search(r"\b(\d{1,2})\b", text)
         if m and 1 <= int(m.group(1)) <= len(p.candidates) and len(text) <= 12:
             return p.candidates[int(m.group(1)) - 1]

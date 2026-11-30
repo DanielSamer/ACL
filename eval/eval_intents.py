@@ -44,11 +44,21 @@ def tune_thresholds(clf: EmbeddingClassifier):
     A wrong guess is worse than asking, but asking is not free either.
     (Run 1 used correct - 2*wrong, which made 'always ask' look optimal:
     MIN_SCORE went to 0.675 and the classifier asked on 52% of the test questions.)
+
+    MIN_SCORE is set from the in-scope ENVELOPE: the lowest leave-one-out best score of any
+    in-scope example, minus 0.01. Every supported question type scores at least this high
+    against our examples, so a message below it is unlike all of them -> ask to rephrase.
+    (The grid search alone cannot set it: no out-of-scope example reaches decide() - the
+    refusal rules and option C catch them first - so 'reject nothing' always looked best and
+    MIN_SCORE sat at the bottom of the grid, 0.30, where it never fired.)
+    MARGIN is then chosen by the grid search with that MIN_SCORE.
     """
     rows = []
     idx = [i for i, l in enumerate(clf.labels) if l != "out_of_scope"]
     loo = [(clf.labels[i], clf.intent_scores(clf.example_vecs[i], exclude_index=i)) for i in idx]
-    for min_score in np.round(np.arange(0.30, 0.71, 0.025), 3):
+    envelope = min(max(sc.values()) for _, sc in loo)
+    min_fixed = float(np.floor((envelope - 0.01) * 100) / 100)
+    for min_score in [min_fixed]:
         for margin in np.round(np.arange(0.0, 0.101, 0.01), 3):
             clf.min_score, clf.margin = float(min_score), float(margin)
             correct = wrong = asked = 0

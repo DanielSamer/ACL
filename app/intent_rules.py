@@ -21,6 +21,9 @@ from intent_common import (FOLLOWUP, OK, OUT_OF_SCOPE, IntentResult, name_found,
                            explicit_oos, has_f1_signal, is_followup, normalize,
                            resolve_followup)
 
+# Source of the weights / patterns / priority below: our judgement. PDF 1.a requires
+# 'keyword and pattern matching, including paraphrase patterns'; the words come from
+# the 10 intents in intents.py and common F1 phrasing.
 W = 5  # strong, intent-specific cue
 M = 4  # medium cue
 S = 2  # stat word (shared)
@@ -120,6 +123,7 @@ RULES = {
 }
 
 # Stat words: count for BOTH driver_performance and constructor_performance.
+# Source: our judgement - statistics words shared by driver and constructor questions.
 STAT_RULES = [
     (S, r"\bpoints?\b"),
     (S, r"\b(wins?|won|victor(y|ies)|first[- ]place)\b"),
@@ -135,6 +139,7 @@ PRONOUN_DRIVER_RE = re.compile(r"\b(he|his|him|she|her)\b")
 PRONOUN_TEAM_RE = re.compile(r"\b(they|their|them|that team|the team)\b")
 
 # Tie-break order (most specific first)
+# Source: our judgement - most specific intent first, so ties are deterministic.
 PRIORITY = ["podium_prediction", "fastest_laps", "pit_stops", "head_to_head",
             "qualifying_grid", "race_circuit_facts", "season_history",
             "driver_performance", "constructor_performance"]

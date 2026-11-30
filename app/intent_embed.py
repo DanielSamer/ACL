@@ -21,7 +21,8 @@ How it works
         AND it is not close to any supported question (best in-scope score < REFUSE_SCORE,
         or the nearest examples are the out_of_scope ones)  -> out_of_scope
       nearest intent is out_of_scope but no rule fired  -> ask to rephrase
-* Follow-ups use the same shared rule as approach 1 (keep the cached intent).
+* Follow-ups: a message with no answerable word that looks like a follow-up keeps the cached
+  intent (shared rule in intent_common.py; it does NOT use approach 1's keyword lists).
 """
 import numpy as np
 
@@ -29,15 +30,13 @@ from intent_common import (OK, OUT_OF_SCOPE, REPHRASE, IntentResult, explicit_oo
                            has_answerable_cue, has_f1_signal, is_followup, mask_entities,
                            normalize, resolve_followup)
 from intent_examples import EXAMPLES
-from intent_rules import keyword_scores
 
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
 
-# Chosen by leave-one-out on the EXAMPLES only (never on the test set),
-# see eval/eval_intents.py -> tune_thresholds() and eval/results/threshold_tuning.csv.
-# With masking, a too-close margin (not a low score) is what separates confusable
-# intents, so the tuned MIN_SCORE sits at the bottom of the grid.
-MIN_SCORE = 0.30
+# Chosen on the EXAMPLES only (never on the test set), see eval/eval_intents.py -> tune_thresholds().
+# MIN_SCORE = the lowest leave-one-out score of any in-scope example, minus 0.01: every
+# supported question type scores at least this, so a message below it is unlike all of them.
+MIN_SCORE = 0.74
 MARGIN = 0.01
 # Option C: below this best IN-SCOPE similarity, a question with no answerable word is
 # refused. Tuned by leave-one-out on the examples (eval_intents.py -> tune_refuse()).
@@ -105,7 +104,9 @@ class EmbeddingClassifier:
         if reason:
             return IntentResult("out_of_scope", OUT_OF_SCOPE, f"rule gate: {reason}")
 
-        intent_named = any(v > 0 for v in keyword_scores(norm).values())
+        # 'names an intent' = asks for something the graph stores (shared, schema-based rule),
+        # independent of the rule-based classifier's keyword lists
+        intent_named = has_answerable_cue(norm)
         if is_followup(norm, intent_named):
             return resolve_followup(cached_intent, "rule gate")
 

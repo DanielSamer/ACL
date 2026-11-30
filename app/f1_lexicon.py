@@ -6,6 +6,8 @@ Step 3 (entity extraction) will build the full name gazetteer from the Neo4j gra
 Everything here is lower-case and accent-free (see intent_common.normalize).
 """
 
+# Source: our judgement - common F1 vocabulary. Used by the 'no F1 word at all -> refuse'
+# rule (PDF Section 5: questions outside Formula 1 are refused).
 F1_TERMS = [
     "formula 1", "formula one", "f1", "grand prix", "grands prix", "gp", "race", "races",
     "raced", "racing", "driver", "drivers", "team", "teams", "teammate", "teammates",
@@ -16,6 +18,8 @@ F1_TERMS = [
     "reliability", "reliable", "q1", "q2", "q3", "paddock", "lights out",
 ]
 
+# FALLBACK ONLY. Source: written from memory before the graph was available (Step 2).
+# The app uses all 861 drivers from data/gazetteer.json instead (intent_common._names).
 DRIVERS = [
     # 2010s-2020s grid
     "hamilton", "verstappen", "leclerc", "norris", "sainz", "russell", "perez", "alonso",
@@ -38,6 +42,7 @@ DRIVERS = [
     "guanyu", "nyck", "oliver", "franco", "liam", "jack", "romain", "antonio",
 ]
 
+# FALLBACK ONLY (see DRIVERS). The app uses the 212 constructors from the graph.
 CONSTRUCTORS = [
     "mercedes", "mercedes amg", "ferrari", "scuderia", "red bull", "redbull", "mclaren",
     "williams", "alpine", "renault", "aston martin", "haas", "sauber", "kick sauber",
@@ -47,6 +52,8 @@ CONSTRUCTORS = [
     "visa cash app", "spyker", "super aguri", "stewart grand prix", "arrows", "prost grand prix",
 ]
 
+# FALLBACK ONLY (see DRIVERS). The app uses the 77 circuits (+ cities, countries) from the graph.
+# The Grand Prix adjectives below ('british', 'italian') are still used for masking.
 CIRCUITS = [
     "silverstone", "monza", "monaco", "monte carlo", "spa", "spa-francorchamps", "interlagos",
     "suzuka", "imola", "zandvoort", "hungaroring", "budapest", "barcelona", "catalunya",
@@ -67,6 +74,8 @@ CIRCUITS = [
 ]
 
 # Things that are clearly NOT Formula 1. Used by the explicit out-of-scope rule.
+# Source: our judgement - clearly non-F1 topics (other sports, other motorsport series,
+# general topics). PDF Section 5: questions outside Formula 1 are refused.
 NON_F1_TERMS = [
     "football", "soccer", "world cup", "fifa", "uefa", "premier league", "champions league",
     "nba", "nfl", "basketball", "tennis", "cricket", "golf", "baseball", "hockey", "rugby",

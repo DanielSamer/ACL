@@ -6,6 +6,7 @@ Rules for this file:
   (other drivers, other years and other wording), so we never test on these sentences.
 """
 
+# Source: written by us. PDF 1.a: 'embed the example phrasings of each intent once'.
 EXAMPLES = {
     "driver_performance": [
         "How many points did Alonso score in 2012?",
@@ -62,6 +63,8 @@ EXAMPLES = {
         "In which city is the Albert Park circuit?",
         "Podium of the 2012 Brazilian GP",
         "List the years Hockenheim held a race",
+        "Who won at Suzuka in 2019?",
+        "Who was the winner of the race at Interlagos in 2016?",
     ],
     "qualifying_grid": [
         "How many pole positions did Leclerc get in 2019?",
@@ -73,6 +76,8 @@ EXAMPLES = {
         "Who gained the most positions from their starting spot at the 2016 Brazilian GP?",
         "Biggest climb from grid to finish at Baku 2017",
         "Who lost the most places during the 2020 Styrian Grand Prix?",
+        "Which driver gained the most places from the grid at Silverstone in 2019?",
+        "Who improved the most from starting position to finishing position at Sochi 2018?",
         "Who took pole at Silverstone in 2020?",
         "How many times did Hamilton start from the front row in 2015?",
         "What was Norris's qualifying position at the 2021 Russian GP?",

@@ -271,6 +271,29 @@ if "--real" in sys.argv:
     check("real: head-to-head", lab(t, "driver").startswith("Lando Norris")
           and lab(t, "driver2").startswith("Daniel Ricciardo")
           and lab(t, "constructor").startswith("McLaren"), (t.status, t.message, t.entities))
+    # ---- bugs found in the Section 1 re-audit (A, B, C)
+    s = Session(R)
+    t = s.process("How did Hamilton do in 2025?", I("driver_performance"))
+    t = s.process("How many wins did Lewis Hamilton get between 2014 and 2020?", I("driver_performance"))
+    check("real A: a full new question is not swallowed by a pending 'which one?'",
+          val(t, "year_from") == 2014 and val(t, "year_to") == 2020 and val(t, "season") is None,
+          t.entities)
+    t = s.process("And Rosberg?", I("driver_performance", FOLLOWUP))
+    check("real A: follow-up uses the cached range -> Nico Rosberg",
+          lab(t, "driver").startswith("Nico Rosberg"), (t.status, t.message))
+    t = s.process("Pit stops at the 1995 Monaco GP", I("pit_stops"))
+    t = s.process("Who won in 2021?", I("race_circuit_facts"))
+    check("real B: a cached 1995 race/circuit is not reused for a 2021 question -> ask",
+          t.status == "clarify" and "race" in t.message.lower(), (t.status, t.message, t.entities))
+    t = s.process("Who won in Mexico in 2021?", I("race_circuit_facts"))
+    check("real C: country 'Mexico' + 2021 -> 2021 Mexico City GP",
+          lab(t, "race") == "2021 Mexico City Grand Prix", (t.status, t.message, t.entities))
+    t = s.process("Who won in Italy in 2021?", I("race_circuit_facts"))
+    check("real C: 'Italy' 2021 (Monza and Imola) -> ask", t.status == "clarify"
+          and "Monza" in t.message and "Ferrari" in t.message, t.message)
+    t = s.process("How many points did Ferrari score in 2022?", I("constructor_performance"))
+    check("real: 'Ferrari' is the team, not the Imola circuit", lab(t, "constructor").startswith("Ferrari")
+          and "circuit" not in t.entities, t.entities)
     G = R            # the --live conversation below then uses the real names too
 
 if "--live" in sys.argv:

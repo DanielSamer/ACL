@@ -12,14 +12,14 @@ id,question,gold_intent,cached_intent,category
 11,How dependable were Haas cars between 2018 and 2022?,constructor_performance,,paraphrase
 12,Percentage of finished races for McLaren 2015-2017,constructor_performance,,paraphrase
 13,How many Grands Prix did Mercedes win in 2016?,constructor_performance,,standard
-14,Count the podiums Red Bull Racing scored in 2021,constructor_performance,,standard
+14,"In 2021, on how many occasions did a Red Bull car end a race in the top three?",constructor_performance,,standard
 15,What's the best finish Williams has had at Monaco since 2010?,constructor_performance,,standard
 16,How did the Alpine team perform in 2021?,constructor_performance,,paraphrase
-17,Constructor points for Aston Martin in 2023,constructor_performance,,standard
+17,What did Aston Martin's championship points add up to over 2023?,constructor_performance,,standard
 18,"Between Leclerc and Sainz, who ended ahead more often at Ferrari?",head_to_head,,standard
 19,Norris against Piastri in 2024: who came out in front?,head_to_head,,paraphrase
 20,"Who beat whom more often in 2021, Perez or Verstappen?",head_to_head,,standard
-21,"Gasly or Tsunoda, who out-qualified the other in 2022?",head_to_head,,standard
+21,"In their 2022 qualifying battle, which AlphaTauri driver came out on top more, Gasly or Tsunoda?",head_to_head,,standard
 22,Hamilton vs Russell qualifying record in 2023,head_to_head,,standard
 23,"Who collected more points in 2019, Leclerc or Vettel?",head_to_head,,standard
 24,How did Ocon stack up against Alonso in 2021?,head_to_head,,paraphrase
@@ -27,10 +27,10 @@ id,question,gold_intent,cached_intent,category
 26,Which driver took victory at the 2021 Dutch Grand Prix?,race_circuit_facts,,paraphrase
 27,Who stood on the podium at the 2022 Japanese GP?,race_circuit_facts,,standard
 28,Who finished first at the 2018 Abu Dhabi Grand Prix?,race_circuit_facts,,paraphrase
-29,Where did Hamilton finish in the 2021 Saudi Arabian Grand Prix?,race_circuit_facts,,standard
+29,"In the 2021 Saudi Arabian Grand Prix, what was Hamilton's final classification?",race_circuit_facts,,standard
 30,What position did Alonso finish at the 2023 Monaco GP?,race_circuit_facts,,standard
 31,How many editions of the Grand Prix has Monza staged?,race_circuit_facts,,standard
-32,What country is the Circuit Gilles Villeneuve in?,race_circuit_facts,,standard
+32,Montreal's Circuit Gilles Villeneuve: what nation hosts it?,race_circuit_facts,,standard
 33,Tell me where the Suzuka circuit is,race_circuit_facts,,paraphrase
 34,How many times did Leclerc start from pole in 2022?,qualifying_grid,,standard
 35,Pole tally for Hamilton in 2018,qualifying_grid,,standard
@@ -42,8 +42,8 @@ id,question,gold_intent,cached_intent,category
 41,Who sat on pole at Monaco in 2023?,qualifying_grid,,standard
 42,Which crew had the quickest stop at the 2022 Dutch Grand Prix?,pit_stops,,paraphrase
 43,Shortest pit stop at Silverstone 2023,pit_stops,,standard
-44,How many stops did Leclerc make at the 2022 Monaco GP?,pit_stops,,standard
-45,How many times did Russell visit the pits at Zandvoort 2023?,pit_stops,,paraphrase
+44,Leclerc at Monaco in 2022: how many visits to the pit lane?,pit_stops,,standard
+45,Zandvoort 2023: how often did Russell's crew service his car in the pit lane?,pit_stops,,paraphrase
 46,What was Verstappen's average number of stops per race in 2022?,pit_stops,,standard
 47,Typical number of pit visits per Grand Prix for Hamilton in 2021,pit_stops,,paraphrase
 48,Who stopped the most at the 2023 Canadian Grand Prix?,pit_stops,,paraphrase
@@ -58,9 +58,9 @@ id,question,gold_intent,cached_intent,category
 57,Which race opened the 2021 season?,season_history,,paraphrase
 58,Which driver set the fastest race lap at the 2022 Austrian GP?,fastest_laps,,standard
 59,Who clocked the best lap time in the 2019 Mexican Grand Prix?,fastest_laps,,paraphrase
-60,Count of fastest laps for Verstappen in 2023,fastest_laps,,standard
+60,Verstappen in 2023: in how many races did he end up with the quickest lap?,fastest_laps,,standard
 61,"In 2021, how many times did Norris set the quickest lap?",fastest_laps,,paraphrase
-62,What is the all-time race lap record at Spa-Francorchamps?,fastest_laps,,standard
+62,Which race lap is the quickest ever set at Spa-Francorchamps?,fastest_laps,,standard
 63,Quickest lap ever recorded during a race at Monaco,fastest_laps,,paraphrase
 64,Which driver has the most fastest laps at Interlagos?,fastest_laps,,standard
 65,Who leads the fastest-lap count at Barcelona?,fastest_laps,,paraphrase
@@ -68,10 +68,10 @@ id,question,gold_intent,cached_intent,category
 67,What's the probability that Hamilton reaches the podium at Silverstone 2024?,podium_prediction,,standard
 68,"Norris starts 2nd at the 2024 Miami Grand Prix, will he finish top three?",podium_prediction,,standard
 69,"If Leclerc qualifies on pole at Monaco 2024, can he get a podium?",podium_prediction,,paraphrase
-70,Give me a podium forecast for Piastri at Spa 2024,podium_prediction,,standard
-71,Odds of Russell getting a podium in Las Vegas 2023?,podium_prediction,,standard
-72,Do you think Verstappen will be on the podium at Imola 2024?,podium_prediction,,paraphrase
-73,How likely is Alonso to finish in the top 3 at Bahrain 2024?,podium_prediction,,standard
+70,Piastri at Spa 2024: is a top-three result on the cards according to the model?,podium_prediction,,standard
+71,Russell in Las Vegas 2023: what does the podium predictor say?,podium_prediction,,standard
+72,Do you reckon Verstappen ends up among the first three at Imola 2024?,podium_prediction,,paraphrase
+73,Estimate Alonso's probability of a podium finish in Bahrain 2024,podium_prediction,,standard
 74,Who led the constructors' standings after round 10 in 2023?,out_of_scope,,f1_not_in_graph
 75,How many points did Norris get from sprint races in 2024?,out_of_scope,,f1_not_in_graph
 76,Which tyres did Ferrari choose for the start at Monza 2022?,out_of_scope,,f1_not_in_graph

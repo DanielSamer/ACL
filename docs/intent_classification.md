@@ -4,12 +4,13 @@
 
 | Method | Accuracy | Coverage (answered) | Accuracy when answered | Asked to rephrase | Wrong answers | Latency |
 |---|---|---|---|---|---|---|
-| Rule-based | 84.3% | 100% | 84.3% | 0 | 17 | 0.2 ms |
-| **Embedding (bge-small + masking + option C), deployed** | **93.5%** | **96.3%** | **97.1%** | **4** | **3** | ~20 ms |
+| Rule-based | 76.9% | 100% | 76.9% | 0 | 25 | 0.5 ms |
+| **Embedding (bge-small + masking + option C), deployed** | **92.6%** | **95.4%** | **97.1%** | **5** | **3** | ~20 ms |
 
 The test set has **108 questions**: 10 intents × 8 questions (more for some), 20 `out_of_scope` questions
 (10 of them unanswerable F1 questions, added for option C), 11 follow-up turns, and 4 historic-driver
-questions (added for the name fix, section 9). Asking the user to rephrase counts as **wrong** in the
+questions (section 9). 13 questions were rewritten in section 10 because they were near-copies of the
+classifier's examples, which the PDF forbids. Asking the user to rephrase counts as **wrong** in the
 accuracy column.
 
 Re-run: `.venv/Scripts/python eval/eval_intents.py`. Outputs are in `eval/results/`
@@ -53,12 +54,12 @@ and "Which race **opened** the 2021 season?" fall through to `out_of_scope`.
 * Model: **BAAI/bge-small-en-v1.5** (33M parameters, local, free, CPU).
 * 12 example phrasings per intent (`app/intent_examples.py`) are embedded **once** at start-up.
 * `score(intent)` is the highest cosine similarity to that intent's examples.
-* **Minimum score (0.30)** and **margin (0.01)**: if the best score is below the minimum, or the best
+* **Minimum score (0.74)** and **margin (0.01)**: if the best score is below the minimum, or the best
   two intents are too close, the classifier asks the user to rephrase.
 * If the nearest intent is `out_of_scope` and no rule gate fired, it **asks** rather than refusing.
 
 **Threshold tuning** uses only the examples, never the test set: a leave-one-out grid search over
-MIN_SCORE ∈ [0.30, 0.70] and MARGIN ∈ [0, 0.10]. The utility is +1 for a correct answer,
+MARGIN ∈ [0, 0.10], with MIN_SCORE fixed to the in-scope envelope (see section 10). The utility is +1 for a correct answer,
 0 for asking, and −1 for a wrong answer.
 
 ---
@@ -101,7 +102,7 @@ another +7.5 points.
 ## 7. Decision: deploy embedding similarity
 * The neural approach chosen is **embedding similarity** (not LLM classification), and it is the
   only classifier the app uses (`app/intent_classifier.py`).
-* It is far more accurate than the rules: 92.6% vs 83.0%. On paraphrases it scores 88% vs 46%,
+* It is far more accurate than the rules: 92.6% vs 76.9% (final run). On paraphrases it scores 88% vs 42%,
   because similarity generalises to new wordings that no regex anticipated.
 * When unsure, it asks instead of guessing: 4 rephrase requests and only 3 wrong answers in 94.
 * It meets every PDF rule: a minimum score and margin, no out-of-scope decision by similarity alone
@@ -178,3 +179,27 @@ name list). Accents are handled ("Gené").
 **Also fixed (Step 3 bug found here):** the Imola circuit "Autodromo Enzo e Dino **Ferrari**" produced the
 short alias "ferrari", so "How many points did Ferrari score?" found the *circuit*. Short circuit aliases
 can no longer take a team's or a driver's name.
+
+---
+
+## 10. Section 1 re-audit fixes (final run)
+
+| # | Problem | Fix | Evidence |
+|---|---|---|---|
+| 1 | `MIN_SCORE` = 0.30 never fired | Set from the in-scope envelope: the lowest leave-one-out score of any in-scope example − 0.01 = **0.74** (`tune_thresholds`). The grid search alone could not set it, because no out-of-scope example reaches `decide()`: the rules and option C catch them first. | Now fires: "And his poles that year?" (0.72) → rephrase |
+| 2 | 13 test questions were near-copies of examples (masked similarity ≥ 0.95), against PDF 1.a *"phrase them differently"* | Rewrote them with different sentence structure, same intent | Max similarity to any example is now < 0.95 (mean 0.85) |
+| 3 | "top speed" refused "top speed of the fastest lap", which the graph stores (`fastestLapSpeed`) | Refuse "top speed" only when no lap is mentioned | Lap speed → `fastest_laps`; "top speed of an F1 car" → refused |
+| 4 | The PDF example "gained the most places from the grid at Monza 2021" → rephrase (margin 0.001) | +2 grid-gain and +2 "who won at <circuit>" example phrasings | Now `qualifying_grid` (margin 0.14); "Who won at the Red Bull Ring in 2021?" → `race_circuit_facts` |
+| 5 | Follow-up detection used the rule-based classifier's keywords, so the two approaches were not independent | The embedding classifier uses the shared, schema-based answerable words instead | Follow-up test items still 8/8 |
+| 6 | Hand-written lists had no stated source | "Source:" comment above every list; refusals documented in `docs/refusals.md` | – |
+| – | Questions about birth, nationality or age were routed to an intent; "laps led" → `fastest_laps` | Refusal rules: biography (no question type answers it), laps led (lap_times not in the KG) | "Where was Hamilton born?" → refused |
+
+**Effect on the numbers.** Embedding 93.5% → **92.6%**, rule-based 84.3% → **76.9%**. Both drops come from
+the rewritten test questions (#2) and the now-working minimum score (#1, one rephrase). The rule-based
+classifier drops more, because the rewritten questions no longer reuse sentence patterns its rules
+know. The new numbers are the honest ones.
+
+**Remaining embedding errors (3 wrong, 5 rephrase):**
+* wrong: "Who **finished first**…" → qualifying; "Who **qualified fastest**…" → fastest laps;
+  "How many drivers **competed** in 2022?" → driver performance
+* rephrase (margin): #30, #36, #42, #106; rephrase (minimum score): #93

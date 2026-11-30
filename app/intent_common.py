@@ -147,14 +147,27 @@ def has_f1_signal(norm: str, raw: str | None = None) -> bool:
 
 
 # F1 questions whose data is NOT in the Milestone 2 graph
+# Sources of the refused F1 topics:
+#   standings, sprints, lap-by-lap / laps led -> Milestone 2 PDF: driver_standings,
+#       constructor_standings, sprint_results and lap_times are NOT part of the knowledge graph
+#   tyres, weather, money, overtakes, safety car, penalties, DRS, upgrades -> in none of the
+#       14 dataset tables (Milestone 1 PDF table list)
+#   biography (born, nationality, age) -> stored, but none of our question types answers it
+#   opinions, personal life -> our judgement: the graph holds facts, not opinions
 _OOS_F1_PATTERNS = [
     r"\bstandings?\b", r"\bafter (round|race) \d+", r"\bsprints?\b",
     r"\btyres?\b", r"\btires?\b", r"\bcompounds?\b",
     r"\bweather\b", r"\brain(ed|ing|y)?\b", r"\btemperature\b",
     r"\blap[- ]by[- ]lap\b", r"\bsectors?\b", r"\b(on|during) lap \d+",
+    r"\b(led|lead|leading)\b.{0,30}\blaps?\b", r"\blaps?\b.{0,30}\b(led|lead)\b",  # laps led: lap_times (not in KG)
+    # biography: Driver.dob / nationality exist, but none of our question types answers them
+    r"\bborn\b", r"\bbirth", r"\bhometown\b", r"\bhow old\b", r"\bage of\b", r"\bnationality\b",
     r"\bsalar(y|ies)\b", r"\bcontracts?\b", r"\bnet worth\b", r"\bpaid\b", r"\bmoney\b",
     r"\bbudget\b", r"\bcost cap\b", r"\bsponsors?\b", r"\blivery\b",
-    r"\bovertakes?\b", r"\bovertaking\b", r"\btop speed\b", r"\bsafety car\b", r"\bred flags?\b",
+    r"\bovertakes?\b", r"\bovertaking\b", r"\bsafety car\b", r"\bred flags?\b",
+    # 'top speed' only WITHOUT a lap: the graph stores fastestLapSpeed (the speed of a
+    # race's fastest lap), not a car's top speed. 'top speed of the fastest lap' is answered.
+    r"^(?!.*\blaps?\b).*\btop speeds?\b",
     r"\bpenalt(y|ies)\b", r"\bdrs\b", r"\bengine supplier\b", r"\bupgrades?\b",
     r"\b(greatest|best) (driver|team|racer)s?\b.*\b(ever|of all time|in history)\b",
     r"\bgoat\b", r"\bfavou?rite\b", r"\byour opinion\b", r"\bmarried\b", r"\bgirlfriend\b", r"\bwife\b", r"\binstagram\b",
@@ -182,7 +195,8 @@ def explicit_oos(norm: str) -> str | None:
 #   PitStop  : stop, lap, duration
 #   Race     : year, round, name, date (races held, calendar, first/last race)
 #   Circuit  : name, location, country (where, located)
-#   Driver   : nationality, dob;  Constructor: team a driver drove for (changed teams)
+#   Constructor: the team a driver drove for (changed teams)
+# Only properties that one of OUR question types answers count (not Driver.dob / nationality).
 # A question that contains NONE of these asks for data the graph does not hold.
 _ANSWERABLE_PATTERNS = [
     r"\bpoints?\b", r"\bscor(e|ed|er|es|ing)\b", r"\bwins?\b", r"\bwon\b", r"\bwinners?\b",
@@ -206,7 +220,8 @@ _ANSWERABLE_PATTERNS = [
     r"\bout-?(qualif|scor|perform)", r"\bin front\b", r"\bagainst\b", r"\bstack up\b",
     r"\bon top\b", r"\bupper hand\b",
     r"\bpredict", r"\bmodel\b", r"\bchances?\b", r"\bprobability\b", r"\bodds\b", r"\blikely\b", r"\bforecast\b",
-    r"\bnationality\b", r"\bborn\b", r"\bage\b", r"\bhow old\b",
+    # NOT nationality / born / age: the graph stores them (Driver.nationality, dob) but none
+    # of our question types answers them, so such questions are refused (option C).
     r"\bperform", r"\bhow (did|has|have|well)\b", r"\bstats?\b", r"\bstatistics\b",
 ]
 ANSWERABLE_RE = re.compile("|".join(_ANSWERABLE_PATTERNS))
@@ -218,6 +233,8 @@ def has_answerable_cue(norm: str) -> bool:
 
 
 # --- follow-ups -------------------------------------------------------------
+# Source: PDF 1.a/1.b follow-up examples ('And in 2020?', 'What about Norris?', '2021?').
+# The cue words themselves are our judgement.
 _FOLLOWUP_CUE_RE = re.compile(
     r"^(and|what about|how about|and what about|what of|same (for|but|with)|now|then|"
     r"ok(ay)? (and|what about)|also|for)\b")

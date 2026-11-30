@@ -22,6 +22,7 @@ ORDINALS = ("first second third fourth fifth sixth seventh eighth ninth tenth el
             "twentieth").split()
 NUM = r"(p\d{1,2}|\d{1,2}(?:st|nd|rd|th)?|" + "|".join(ORDINALS) + r")"
 
+# Source: PDF 4a (pre-fill the prediction form from the chat message); patterns are ours.
 GRID_RES = [
     re.compile(r"\bstart(?:s|ed|ing)?\s+(?:from\s+|in\s+|on\s+|at\s+)?(?:position\s+)?" + NUM + r"(?![a-z0-9])"),
     re.compile(r"\bfrom\s+" + NUM + r"\s+on the grid\b"),
@@ -35,6 +36,7 @@ QUALI_RES = [
 ]
 QUALI_POLE_RE = re.compile(r"\bqualif(?:y|ies|ied|ying)\s+on\s+pole\b")
 
+# Source: PDF 1.b example 'How many points did HE score in 2019?'; the words are ours.
 REF_RES = {
     "driver": re.compile(r"\b(he|his|him|she|her|the same driver)\b"),
     "constructor": re.compile(r"\b(they|their|them|that team|the team|this team|the same team)\b"),

@@ -3,7 +3,7 @@ driver_performance,15,0,0,0,0,0,0,0,0,0,1
 constructor_performance,0,10,0,0,0,0,0,0,0,0,0
 head_to_head,0,0,10,0,0,0,0,0,0,0,0
 race_circuit_facts,0,0,0,6,1,0,0,0,0,0,1
-qualifying_grid,0,0,0,0,8,0,0,1,0,0,1
+qualifying_grid,0,0,0,0,7,0,0,1,0,0,2
 pit_stops,0,0,0,0,0,8,0,0,0,0,1
 season_history,1,0,0,0,0,0,8,0,0,0,0
 fastest_laps,0,0,0,0,0,0,0,8,0,0,0
