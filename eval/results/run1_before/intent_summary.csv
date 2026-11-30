@@ -1,0 +1,3 @@
+method,n,accuracy,coverage,accuracy_when_answered,asked_to_rephrase,wrong_answers,mean_latency_ms
+rule_based,94,0.8298,1.0,0.8298,0,16,0.15
+embedding,94,0.4255,0.4787,0.8889,49,5,12.07

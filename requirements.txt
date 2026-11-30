@@ -1,0 +1,7 @@
+# Step 2 - intent classification
+sentence-transformers>=3.0
+torch            # CPU build is enough: pip install torch --index-url https://download.pytorch.org/whl/cpu
+scikit-learn
+numpy
+pandas
+matplotlib

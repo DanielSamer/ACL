@@ -1,0 +1,118 @@
+"""Approach 2 (neural) - embedding-similarity intent classification.
+
+How it works
+------------
+* Model: 'BAAI/bge-small-en-v1.5' (33M parameters, runs on CPU, free and local, no
+  API key). It was chosen over all-MiniLM-L6-v2 and all-mpnet-base-v2 by leave-one-out
+  accuracy on the example phrasings (76.9% vs 67.6% / 75.0%, with masking).
+* Entity masking: names, teams, circuits and years are replaced by 'driver', 'team',
+  'circuit', 'year' before embedding, so similarity reflects the QUESTION TYPE and not
+  the names it mentions (see intent_common.mask_entities).
+* At start-up, every example phrasing in intent_examples.py is embedded ONCE.
+* For a message: score(intent) = highest cosine similarity to any of that intent's
+  examples. best = top intent, second = runner-up intent.
+* Ask to rephrase instead of guessing when
+      best score < MIN_SCORE            (not similar to anything we know), or
+      best - second < MARGIN            (too close between two intents).
+* Out of scope is NEVER decided by similarity alone (PDF rule). It needs a rule:
+      explicit out-of-scope rule, or no F1 term at all  -> out_of_scope
+      nearest intent is out_of_scope but no rule fired  -> ask to rephrase
+* Follow-ups use the same shared rule as approach 1 (keep the cached intent).
+"""
+import numpy as np
+
+from intent_common import (OK, OUT_OF_SCOPE, REPHRASE, IntentResult, explicit_oos,
+                           has_f1_signal, is_followup, mask_entities, normalize,
+                           resolve_followup)
+from intent_examples import EXAMPLES
+from intent_rules import keyword_scores
+
+MODEL_NAME = "BAAI/bge-small-en-v1.5"
+
+# Chosen by leave-one-out on the EXAMPLES only (never on the test set),
+# see eval/eval_intents.py -> tune_thresholds() and eval/results/threshold_tuning.csv.
+# With masking, a too-close margin (not a low score) is what separates confusable
+# intents, so the tuned MIN_SCORE sits at the bottom of the grid.
+MIN_SCORE = 0.30
+MARGIN = 0.01
+
+
+class EmbeddingClassifier:
+    name = "embedding"
+
+    def __init__(self, model=None, min_score=MIN_SCORE, margin=MARGIN, examples=EXAMPLES,
+                 model_name=MODEL_NAME, use_mask=True):
+        if model is None:
+            from sentence_transformers import SentenceTransformer
+            model = SentenceTransformer(model_name)
+        self.model = model
+        self.use_mask = use_mask
+        self.min_score = min_score
+        self.margin = margin
+        self.labels, texts = [], []
+        for label, phrases in examples.items():
+            for p in phrases:
+                self.labels.append(label)
+                texts.append(p)
+        self.labels = np.array(self.labels)
+        self.example_texts = texts
+        self.example_vecs = self.embed(texts)          # embedded once
+        self.intent_names = list(examples)
+
+    def embed(self, texts):
+        if self.use_mask:
+            texts = [mask_entities(t) for t in texts]
+        return self.model.encode(list(texts), normalize_embeddings=True,
+                                 convert_to_numpy=True, show_progress_bar=False)
+
+    def intent_scores(self, vec, exclude_index=None) -> dict:
+        sims = self.example_vecs @ vec
+        if exclude_index is not None:
+            sims = sims.copy()
+            sims[exclude_index] = -1.0
+        return {lbl: float(sims[self.labels == lbl].max()) for lbl in self.intent_names}
+
+    def decide(self, scores: dict) -> IntentResult:
+        """Threshold + margin decision on similarity scores (rules already applied)."""
+        ranked = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)
+        (best, s1), (_, s2) = ranked[0], ranked[1]
+        rounded = {k: round(v, 3) for k, v in ranked}
+        if s1 < self.min_score:
+            return IntentResult(None, REPHRASE,
+                                f"embedding: best score {s1:.2f} < minimum {self.min_score}", rounded)
+        if s1 - s2 < self.margin:
+            return IntentResult(None, REPHRASE,
+                                f"embedding: margin {s1 - s2:.3f} < {self.margin} "
+                                f"({best} vs {ranked[1][0]})", rounded)
+        if best == "out_of_scope":
+            return IntentResult(None, REPHRASE,
+                                "embedding: nearest is out_of_scope but no rule confirms it, "
+                                "so we ask instead of refusing", rounded)
+        return IntentResult(best, OK, f"embedding: cosine {s1:.2f}, margin {s1 - s2:.2f}", rounded)
+
+    def classify(self, message: str, cached_intent: str | None = None) -> IntentResult:
+        norm = normalize(message)
+
+        reason = explicit_oos(norm)
+        if reason:
+            return IntentResult("out_of_scope", OUT_OF_SCOPE, f"rule gate: {reason}")
+
+        intent_named = any(v > 0 for v in keyword_scores(norm).values())
+        if is_followup(norm, intent_named):
+            return resolve_followup(cached_intent, "rule gate")
+
+        if not has_f1_signal(norm):
+            return IntentResult("out_of_scope", OUT_OF_SCOPE, "rule gate: no Formula 1 term found")
+
+        vec = self.embed([message])[0]
+        return self.decide(self.intent_scores(vec))
+
+
+if __name__ == "__main__":
+    clf = EmbeddingClassifier()
+    for q in ["How many wins did Hamilton have at Silverstone before 2020?",
+              "Who finished ahead more often, Norris or Ricciardo at McLaren?",
+              "What was the fastest pit stop at the 2023 Qatar Grand Prix?",
+              "What about Norris?"]:
+        r = clf.classify(q, cached_intent="driver_performance")
+        print(f"{q:65s} -> {r.label} [{r.status}] {r.reason}")

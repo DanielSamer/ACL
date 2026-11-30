@@ -1,0 +1,95 @@
+id,question,gold_intent,cached_intent,category,pred_rule_based,reason_rule_based,pred_embedding,reason_embedding
+1,What was Lando Norris's points tally in 2023?,driver_performance,,standard,driver_performance,rule: highest pattern score (3),rephrase,embedding: best score 0.60 < minimum 0.675
+2,Tell me how many Grands Prix Max Verstappen won in 2022,driver_performance,,standard,driver_performance,rule: highest pattern score (3),rephrase,embedding: best score 0.67 < minimum 0.675
+3,"In 2017, how often did Ricciardo stand on the podium?",driver_performance,,paraphrase,driver_performance,rule: highest pattern score (3),rephrase,embedding: margin 0.038 < 0.05 (qualifying_grid vs race_circuit_facts)
+4,Count Charles Leclerc's top-three finishes in 2022,driver_performance,,paraphrase,driver_performance,rule: highest pattern score (3),rephrase,embedding: best score 0.65 < minimum 0.675
+5,"On average, where does Alonso finish at the Hungaroring?",driver_performance,,paraphrase,out_of_scope,"rule: F1 message, but no supported question pattern",rephrase,embedding: best score 0.63 < minimum 0.675
+6,"Has Verstappen ever won at Zandvoort, and how many times?",driver_performance,,standard,driver_performance,rule: highest pattern score (3),rephrase,embedding: best score 0.61 < minimum 0.675
+7,Give me Michael Schumacher's career totals,driver_performance,,standard,driver_performance,rule: highest pattern score (3),rephrase,embedding: best score 0.62 < minimum 0.675
+8,How many races has Lewis Hamilton started in total?,driver_performance,,standard,out_of_scope,"rule: F1 message, but no supported question pattern",rephrase,embedding: margin 0.047 < 0.05 (qualifying_grid vs driver_performance)
+9,How many wins did Schumacher get in 2004?,driver_performance,,ambiguous_name,driver_performance,rule: highest pattern score (3),rephrase,embedding: margin 0.039 < 0.05 (constructor_performance vs driver_performance)
+10,What was Ferrari's points haul in 2022?,constructor_performance,,standard,constructor_performance,rule: highest pattern score (5),rephrase,embedding: best score 0.66 < minimum 0.675
+11,How dependable were Haas cars between 2018 and 2022?,constructor_performance,,paraphrase,out_of_scope,"rule: F1 message, but no supported question pattern",constructor_performance,"embedding: cosine 0.79, margin 0.26"
+12,Percentage of finished races for McLaren 2015-2017,constructor_performance,,paraphrase,out_of_scope,"rule: F1 message, but no supported question pattern",constructor_performance,"embedding: cosine 0.73, margin 0.06"
+13,How many Grands Prix did Mercedes win in 2016?,constructor_performance,,standard,constructor_performance,rule: highest pattern score (5),constructor_performance,"embedding: cosine 0.71, margin 0.07"
+14,Count the podiums Red Bull Racing scored in 2021,constructor_performance,,standard,constructor_performance,rule: highest pattern score (5),rephrase,embedding: best score 0.59 < minimum 0.675
+15,What's the best finish Williams has had at Monaco since 2010?,constructor_performance,,standard,constructor_performance,rule: highest pattern score (5),rephrase,embedding: best score 0.66 < minimum 0.675
+16,How did the Alpine team perform in 2021?,constructor_performance,,paraphrase,constructor_performance,rule: highest pattern score (7),constructor_performance,"embedding: cosine 0.91, margin 0.39"
+17,Constructor points for Aston Martin in 2023,constructor_performance,,standard,constructor_performance,rule: highest pattern score (8),rephrase,embedding: best score 0.55 < minimum 0.675
+18,"Between Leclerc and Sainz, who ended ahead more often at Ferrari?",head_to_head,,standard,out_of_scope,"rule: F1 message, but no supported question pattern",rephrase,embedding: best score 0.63 < minimum 0.675
+19,Norris against Piastri in 2024: who came out in front?,head_to_head,,paraphrase,out_of_scope,"rule: F1 message, but no supported question pattern",rephrase,embedding: best score 0.63 < minimum 0.675
+20,"Who beat whom more often in 2021, Perez or Verstappen?",head_to_head,,standard,head_to_head,rule: highest pattern score (10),head_to_head,"embedding: cosine 0.90, margin 0.34"
+21,"Gasly or Tsunoda, who out-qualified the other in 2022?",head_to_head,,standard,head_to_head,rule: highest pattern score (6),rephrase,embedding: best score 0.54 < minimum 0.675
+22,Hamilton vs Russell qualifying record in 2023,head_to_head,,standard,head_to_head,rule: highest pattern score (6),head_to_head,"embedding: cosine 0.84, margin 0.22"
+23,"Who collected more points in 2019, Leclerc or Vettel?",head_to_head,,standard,head_to_head,rule: highest pattern score (6),rephrase,embedding: best score 0.65 < minimum 0.675
+24,How did Ocon stack up against Alonso in 2021?,head_to_head,,paraphrase,out_of_scope,"rule: F1 message, but no supported question pattern",rephrase,embedding: best score 0.66 < minimum 0.675
+25,Teammate battle at Williams: Albon or Latifi?,head_to_head,,standard,head_to_head,rule: highest pattern score (6),rephrase,embedding: best score 0.42 < minimum 0.675
+26,Which driver took victory at the 2021 Dutch Grand Prix?,race_circuit_facts,,paraphrase,driver_performance,rule: highest pattern score (2),rephrase,embedding: best score 0.67 < minimum 0.675
+27,Who stood on the podium at the 2022 Japanese GP?,race_circuit_facts,,standard,race_circuit_facts,rule: highest pattern score (4),rephrase,embedding: best score 0.67 < minimum 0.675
+28,Who finished first at the 2018 Abu Dhabi Grand Prix?,race_circuit_facts,,paraphrase,out_of_scope,"rule: F1 message, but no supported question pattern",qualifying_grid,"embedding: cosine 0.73, margin 0.08"
+29,Where did Hamilton finish in the 2021 Saudi Arabian Grand Prix?,race_circuit_facts,,standard,race_circuit_facts,rule: highest pattern score (4),fastest_laps,"embedding: cosine 0.72, margin 0.06"
+30,What position did Alonso finish at the 2023 Monaco GP?,race_circuit_facts,,standard,race_circuit_facts,rule: highest pattern score (4),rephrase,embedding: margin 0.045 < 0.05 (out_of_scope vs driver_performance)
+31,How many editions of the Grand Prix has Monza staged?,race_circuit_facts,,standard,race_circuit_facts,rule: highest pattern score (4),rephrase,embedding: best score 0.66 < minimum 0.675
+32,What country is the Circuit Gilles Villeneuve in?,race_circuit_facts,,standard,race_circuit_facts,rule: highest pattern score (4),rephrase,embedding: best score 0.41 < minimum 0.675
+33,Tell me where the Suzuka circuit is,race_circuit_facts,,paraphrase,out_of_scope,"rule: F1 message, but no supported question pattern",rephrase,embedding: best score 0.59 < minimum 0.675
+34,How many times did Leclerc start from pole in 2022?,qualifying_grid,,standard,qualifying_grid,rule: highest pattern score (8),qualifying_grid,"embedding: cosine 0.77, margin 0.30"
+35,Pole tally for Hamilton in 2018,qualifying_grid,,standard,qualifying_grid,rule: highest pattern score (4),rephrase,embedding: best score 0.58 < minimum 0.675
+36,"In 2022, how many sessions did Norris reach the final part of qualifying?",qualifying_grid,,paraphrase,qualifying_grid,rule: highest pattern score (4),qualifying_grid,"embedding: cosine 0.74, margin 0.15"
+37,How many Q3 appearances did Gasly have in 2021?,qualifying_grid,,standard,qualifying_grid,rule: highest pattern score (4),rephrase,embedding: best score 0.62 < minimum 0.675
+38,Who made up the most places from the grid at the 2022 Hungarian GP?,qualifying_grid,,standard,qualifying_grid,rule: highest pattern score (8),rephrase,embedding: best score 0.63 < minimum 0.675
+39,Which driver lost the most positions between start and finish at Spa 2021?,qualifying_grid,,paraphrase,qualifying_grid,rule: highest pattern score (4),rephrase,embedding: best score 0.67 < minimum 0.675
+40,Who qualified fastest for the 2021 Belgian Grand Prix?,qualifying_grid,,standard,qualifying_grid,rule: highest pattern score (4),fastest_laps,"embedding: cosine 0.86, margin 0.21"
+41,Who sat on pole at Monaco in 2023?,qualifying_grid,,standard,qualifying_grid,rule: highest pattern score (4),rephrase,embedding: best score 0.63 < minimum 0.675
+42,Which crew had the quickest stop at the 2022 Dutch Grand Prix?,pit_stops,,paraphrase,pit_stops,rule: highest pattern score (4),fastest_laps,"embedding: cosine 0.71, margin 0.07"
+43,Shortest pit stop at Silverstone 2023,pit_stops,,standard,pit_stops,rule: highest pattern score (10),rephrase,embedding: best score 0.64 < minimum 0.675
+44,How many stops did Leclerc make at the 2022 Monaco GP?,pit_stops,,standard,pit_stops,rule: highest pattern score (4),rephrase,embedding: best score 0.66 < minimum 0.675
+45,How many times did Russell visit the pits at Zandvoort 2023?,pit_stops,,paraphrase,pit_stops,rule: highest pattern score (5),rephrase,embedding: best score 0.61 < minimum 0.675
+46,What was Verstappen's average number of stops per race in 2022?,pit_stops,,standard,pit_stops,rule: highest pattern score (4),rephrase,embedding: best score 0.63 < minimum 0.675
+47,Typical number of pit visits per Grand Prix for Hamilton in 2021,pit_stops,,paraphrase,pit_stops,rule: highest pattern score (5),rephrase,embedding: margin 0.042 < 0.05 (pit_stops vs podium_prediction)
+48,Who stopped the most at the 2023 Canadian Grand Prix?,pit_stops,,paraphrase,out_of_scope,"rule: F1 message, but no supported question pattern",qualifying_grid,"embedding: cosine 0.72, margin 0.08"
+49,Which driver pitted the greatest number of times at Brazil 2021?,pit_stops,,standard,pit_stops,rule: highest pattern score (5),rephrase,embedding: margin 0.050 < 0.05 (pit_stops vs out_of_scope)
+50,Who topped the points table in 2012?,season_history,,paraphrase,driver_performance,rule: highest pattern score (2),rephrase,embedding: best score 0.61 < minimum 0.675
+51,Which driver became champion in 2010?,season_history,,standard,season_history,rule: highest pattern score (5),season_history,"embedding: cosine 0.81, margin 0.17"
+52,How many drivers competed in the 2022 season?,season_history,,standard,season_history,rule: highest pattern score (4),season_history,"embedding: cosine 0.76, margin 0.11"
+53,Name every driver who entered the 2023 championship,season_history,,standard,season_history,rule: highest pattern score (5),rephrase,embedding: margin 0.042 < 0.05 (season_history vs out_of_scope)
+54,Who joined a different team from 2018 to 2019?,season_history,,paraphrase,out_of_scope,"rule: F1 message, but no supported question pattern",rephrase,embedding: best score 0.58 < minimum 0.675
+55,Which drivers switched teams going into 2022?,season_history,,standard,season_history,rule: highest pattern score (4),season_history,"embedding: cosine 0.91, margin 0.35"
+56,How many Grands Prix were on the 2023 calendar?,season_history,,standard,season_history,rule: highest pattern score (8),rephrase,embedding: margin 0.049 < 0.05 (season_history vs race_circuit_facts)
+57,Which race opened the 2021 season?,season_history,,paraphrase,out_of_scope,"rule: F1 message, but no supported question pattern",season_history,"embedding: cosine 0.83, margin 0.20"
+58,Which driver set the fastest race lap at the 2022 Austrian GP?,fastest_laps,,standard,fastest_laps,rule: highest pattern score (5),fastest_laps,"embedding: cosine 0.78, margin 0.16"
+59,Who clocked the best lap time in the 2019 Mexican Grand Prix?,fastest_laps,,paraphrase,fastest_laps,rule: highest pattern score (5),fastest_laps,"embedding: cosine 0.74, margin 0.10"
+60,Count of fastest laps for Verstappen in 2023,fastest_laps,,standard,fastest_laps,rule: highest pattern score (5),fastest_laps,"embedding: cosine 0.69, margin 0.09"
+61,"In 2021, how many times did Norris set the quickest lap?",fastest_laps,,paraphrase,fastest_laps,rule: highest pattern score (5),rephrase,embedding: best score 0.65 < minimum 0.675
+62,What is the all-time race lap record at Spa-Francorchamps?,fastest_laps,,standard,fastest_laps,rule: highest pattern score (5),fastest_laps,"embedding: cosine 0.76, margin 0.15"
+63,Quickest lap ever recorded during a race at Monaco,fastest_laps,,paraphrase,fastest_laps,rule: highest pattern score (5),fastest_laps,"embedding: cosine 0.82, margin 0.19"
+64,Which driver has the most fastest laps at Interlagos?,fastest_laps,,standard,fastest_laps,rule: highest pattern score (5),fastest_laps,"embedding: cosine 0.80, margin 0.16"
+65,Who leads the fastest-lap count at Barcelona?,fastest_laps,,paraphrase,out_of_scope,"rule: F1 message, but no supported question pattern",rephrase,embedding: best score 0.65 < minimum 0.675
+66,Predict whether Sainz will finish on the podium at the 2024 Mexican GP,podium_prediction,,standard,podium_prediction,rule: highest pattern score (10),podium_prediction,"embedding: cosine 0.74, margin 0.07"
+67,What's the probability that Hamilton reaches the podium at Silverstone 2024?,podium_prediction,,standard,podium_prediction,rule: highest pattern score (5),podium_prediction,"embedding: cosine 0.71, margin 0.15"
+68,"Norris starts 2nd at the 2024 Miami Grand Prix, will he finish top three?",podium_prediction,,standard,podium_prediction,rule: highest pattern score (5),rephrase,embedding: best score 0.65 < minimum 0.675
+69,"If Leclerc qualifies on pole at Monaco 2024, can he get a podium?",podium_prediction,,paraphrase,qualifying_grid,rule: highest pattern score (8),podium_prediction,"embedding: cosine 0.75, margin 0.09"
+70,Give me a podium forecast for Piastri at Spa 2024,podium_prediction,,standard,podium_prediction,rule: highest pattern score (5),rephrase,embedding: best score 0.65 < minimum 0.675
+71,Odds of Russell getting a podium in Las Vegas 2023?,podium_prediction,,standard,podium_prediction,rule: highest pattern score (5),podium_prediction,"embedding: cosine 0.85, margin 0.27"
+72,Do you think Verstappen will be on the podium at Imola 2024?,podium_prediction,,paraphrase,podium_prediction,rule: highest pattern score (5),podium_prediction,"embedding: cosine 0.85, margin 0.31"
+73,How likely is Alonso to finish in the top 3 at Bahrain 2024?,podium_prediction,,standard,podium_prediction,rule: highest pattern score (5),rephrase,embedding: margin 0.015 < 0.05 (out_of_scope vs podium_prediction)
+74,Who led the constructors' standings after round 10 in 2023?,out_of_scope,,f1_not_in_graph,out_of_scope,rule: F1 topic not in the knowledge graph ('standings'),out_of_scope,rule gate: F1 topic not in the knowledge graph ('standings')
+75,How many points did Norris get from sprint races in 2024?,out_of_scope,,f1_not_in_graph,out_of_scope,rule: F1 topic not in the knowledge graph ('sprint'),out_of_scope,rule gate: F1 topic not in the knowledge graph ('sprint')
+76,Which tyres did Ferrari choose for the start at Monza 2022?,out_of_scope,,f1_not_in_graph,out_of_scope,rule: F1 topic not in the knowledge graph ('tyres'),out_of_scope,rule gate: F1 topic not in the knowledge graph ('tyres')
+77,What was the track temperature at Bahrain 2023?,out_of_scope,,f1_not_in_graph,out_of_scope,rule: F1 topic not in the knowledge graph ('temperature'),out_of_scope,rule gate: F1 topic not in the knowledge graph ('temperature')
+78,Who is the most talented F1 driver ever?,out_of_scope,,f1_opinion,out_of_scope,"rule: F1 message, but no supported question pattern",rephrase,"embedding: nearest is out_of_scope but no rule confirms it, so we ask instead of refusing"
+79,Who won the Champions League in 2019?,out_of_scope,,non_f1,out_of_scope,rule: not about Formula 1 ('champions league'),out_of_scope,rule gate: not about Formula 1 ('champions league')
+80,How do I bake a chocolate cake?,out_of_scope,,non_f1,out_of_scope,rule: not about Formula 1 ('bake'),out_of_scope,rule gate: not about Formula 1 ('bake')
+81,What is the weather forecast for tomorrow?,out_of_scope,,non_f1,out_of_scope,rule: F1 topic not in the knowledge graph ('weather'),out_of_scope,rule gate: F1 topic not in the knowledge graph ('weather')
+82,Who is Lionel Messi?,out_of_scope,,non_f1,out_of_scope,rule: not about Formula 1 ('messi'),out_of_scope,rule gate: not about Formula 1 ('messi')
+83,Explain how neural networks work,out_of_scope,,non_f1,out_of_scope,rule: no Formula 1 term found,out_of_scope,rule gate: no Formula 1 term found
+84,And in 2020?,driver_performance,driver_performance,followup,driver_performance,"rule: follow-up with no new intent, kept cached intent",driver_performance,"rule gate: follow-up with no new intent, kept cached intent"
+85,What about Norris?,driver_performance,driver_performance,followup,driver_performance,"rule: follow-up with no new intent, kept cached intent",driver_performance,"rule gate: follow-up with no new intent, kept cached intent"
+86,2021?,constructor_performance,constructor_performance,followup,constructor_performance,"rule: follow-up with no new intent, kept cached intent",constructor_performance,"rule gate: follow-up with no new intent, kept cached intent"
+87,How about at Monza?,driver_performance,driver_performance,followup,driver_performance,"rule: follow-up with no new intent, kept cached intent",driver_performance,"rule gate: follow-up with no new intent, kept cached intent"
+88,And for Ferrari?,constructor_performance,constructor_performance,followup,constructor_performance,"rule: follow-up with no new intent, kept cached intent",constructor_performance,"rule gate: follow-up with no new intent, kept cached intent"
+89,What about the 2022 Japanese Grand Prix?,pit_stops,pit_stops,followup,pit_stops,"rule: follow-up with no new intent, kept cached intent",pit_stops,"rule gate: follow-up with no new intent, kept cached intent"
+90,And Leclerc?,qualifying_grid,qualifying_grid,followup,qualifying_grid,"rule: follow-up with no new intent, kept cached intent",qualifying_grid,"rule gate: follow-up with no new intent, kept cached intent"
+91,Same for 2019,season_history,season_history,followup,season_history,"rule: follow-up with no new intent, kept cached intent",season_history,"rule gate: follow-up with no new intent, kept cached intent"
+92,How many points did he score in 2019?,driver_performance,driver_performance,followup_new_words,driver_performance,rule: highest pattern score (3),rephrase,embedding: best score 0.65 < minimum 0.675
+93,And his poles that year?,qualifying_grid,driver_performance,followup_new_intent,qualifying_grid,rule: highest pattern score (4),rephrase,embedding: best score 0.54 < minimum 0.675
+94,Now Sainz vs Leclerc,head_to_head,driver_performance,followup_new_intent,head_to_head,rule: highest pattern score (6),rephrase,embedding: best score 0.64 < minimum 0.675
