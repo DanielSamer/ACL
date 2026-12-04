@@ -1,0 +1,8 @@
+model,style,n,api_ok,correctness,faithfulness,out_of_scope_refusal,explanation_fidelity,mean_latency_ms,mean_prompt_tokens,mean_completion_tokens,tag
+fallback (direct reading),-,30,30,1.0,1.0,1.0,Section 4,0.0,0.0,0.0,v1
+allam-2-7b,zero-shot,30,30,0.8,0.8,1.0,Section 4,495.6,598.7,92.2,v1
+allam-2-7b,few-shot,30,30,0.767,0.733,1.0,Section 4,503.7,2114.7,81.7,v1
+qwen/qwen3.8-27b,zero-shot,30,30,1.0,0.967,1.0,Section 4,544.3,548.4,49.8,v1
+qwen/qwen3.8-27b,few-shot,30,30,1.0,1.0,1.0,Section 4,688.9,1943.4,38.9,v1
+openai/gpt-oss-120b,zero-shot,30,30,1.0,1.0,1.0,Section 4,798.9,540.9,90.9,v1
+openai/gpt-oss-120b,few-shot,30,30,1.0,1.0,1.0,Section 4,624.4,1763.9,65.8,v1

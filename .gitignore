@@ -6,3 +6,5 @@ config.txt
 .env
 secrets.toml
 .streamlit/secrets.toml
+# turn logs (one JSON line per chat turn)
+logs/

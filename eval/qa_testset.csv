@@ -1,0 +1,41 @@
+id,conv,question,category,gold_intent,gold_status,key_columns
+1,c1,How many podiums did Leclerc get in 2022?,standard,driver_performance,answer,Podiums
+2,c1,And in 2020?,followup,driver_performance,answer,Podiums
+3,c1,What about Norris?,followup,driver_performance,answer,Podiums
+4,c2,How many points did Mercedes score in 2019?,standard,constructor_performance,answer,Points
+5,c3,How reliable was Williams between 2014 and 2021?,standard,constructor_performance,answer,Reliability
+6,c4,"Who finished ahead more often, Norris or Ricciardo at McLaren?",standard,head_to_head,answer,Driver_1_Ahead|Driver_2_Ahead
+7,c5,"Who out-qualified whom more in 2022, Leclerc or Sainz?",standard,head_to_head,answer,Driver_1_Ahead|Driver_2_Ahead
+8,c6,Who won the 2019 German Grand Prix?,standard,race_circuit_facts,answer,Driver
+9,c7,Where did Russell finish at the 2022 São Paulo Grand Prix?,standard,race_circuit_facts,answer,Position
+10,c8,How many Grands Prix have been held at Spa?,standard,race_circuit_facts,answer,Races_Held
+11,c9,Where is the Hungaroring?,standard,race_circuit_facts,answer,Location|Country
+12,c10,How many poles did Verstappen take in 2023?,standard,qualifying_grid,answer,Poles
+13,c11,Which driver gained the most places from the grid at Monza in 2021?,standard,qualifying_grid,answer,Driver|Places_Gained
+14,c12,Who was on pole for the 2022 Monaco Grand Prix?,standard,qualifying_grid,answer,Driver
+15,c13,What was the fastest pit stop at the 2023 Qatar Grand Prix?,standard,pit_stops,answer,Driver|Duration
+16,c14,How many times did Hamilton pit at the 2021 Abu Dhabi Grand Prix?,standard,pit_stops,answer,Stops
+17,c15,"On average, how many stops per race did Norris make in 2023?",standard,pit_stops,answer,Avg_Stops_Per_Race
+18,c16,Who scored the most points in 2016?,standard,season_history,answer,Driver|Points
+19,c17,Which drivers changed teams between 2020 and 2021?,standard,season_history,answer,Driver*
+20,c18,How many races were there in 2021?,standard,season_history,answer,Races
+21,c19,Who set the fastest lap at the 2021 Italian Grand Prix?,standard,fastest_laps,answer,Driver|Lap_Time
+22,c20,How many fastest laps did Hamilton get in 2019?,standard,fastest_laps,answer,Fastest_Laps
+23,c21,What is the fastest race lap recorded at Silverstone?,standard,fastest_laps,answer,Driver|Lap_Time
+24,c22,How many wins did Schumacher get?,ambiguous_name,driver_performance,clarify,
+25,c22,Michael,clarify_reply,driver_performance,answer,Wins
+26,c23,How many wins did Rosberg have?,ambiguous_name,driver_performance,clarify,
+27,c23,Nico,clarify_reply,driver_performance,answer,Wins
+28,c24,Pit stops at the 1995 Monaco GP,empty,pit_stops,no_data,
+29,c25,Who set the fastest lap at the 1999 Japanese Grand Prix?,empty,fastest_laps,no_data,
+30,c26,How did Norris do in 2010?,empty,driver_performance,no_data,
+31,c27,What were the standings after round 5 in 2022?,out_of_scope,out_of_scope,out_of_scope,
+32,c28,Who won the 2022 football World Cup?,out_of_scope,out_of_scope,out_of_scope,
+33,c29,Tell me about the history of Ferrari,out_of_scope,out_of_scope,out_of_scope,
+34,c30,Where was Hamilton born?,out_of_scope,out_of_scope,out_of_scope,
+35,c31,How many wins did Alonso get in 2006?,standard,driver_performance,answer,Wins
+36,c31,Who won the World Cup in 2018?,out_of_scope,out_of_scope,out_of_scope,
+37,c31,And in 2005?,followup_after_oos,driver_performance,answer,Wins
+38,c31,How many points did he score in 2007?,followup_pronoun,driver_performance,answer,Points
+39,c32,Compare Hamilton and Russell in 2023,standard,head_to_head,answer,Driver_1_Ahead|Driver_2_Ahead
+40,c33,Which country hosts the Circuit Gilles Villeneuve?,standard,race_circuit_facts,answer,Country
