@@ -173,7 +173,7 @@ def _show_result(r: P.PredictionRun):
         if r.facts:
             for f in r.facts:
                 st.caption(f["description"])
-                st.dataframe(f["rows"], use_container_width=True)
+                st.dataframe(f["rows"], width="stretch")
         elif any("error" in t for t in r.graph_trace):
             st.caption("Knowledge graph not reachable: explained without graph facts.")
         else:
