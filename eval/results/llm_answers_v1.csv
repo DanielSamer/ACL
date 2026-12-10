@@ -1,0 +1,382 @@
+id,question,model,style,ok,answer,correct,faithful,unsupported,latency_ms,prompt_tokens,completion_tokens,tag
+1,How many podiums did Leclerc get in 2022?,fallback (direct reading),-,True,"From the knowledge graph (A driver's entries, starts, wins, podiums, points and average finish (season, range or career)):
+• Driver: Charles Leclerc; First Season: 2022; Last Season: 2022; Entries: 22; Starts: 22; Wins: 3; Podiums: 11; Points: 291.0; Avg Finish: 5.5
+Scope: Grand Prix results only (no sprints). Avg_Finish = average finishing order over starts.",True,True,,0,0,0,v1
+1,How many podiums did Leclerc get in 2022?,allam-2-7b,zero-shot,True,"In the 2022 Formula 1 season, Charles Leclerc achieved 11 podium finishes. These results are based on Grand Prix races only, considering entries, starts, wins, podiums, points, and average finish.",True,True,,398.3,503,54,v1
+1,How many podiums did Leclerc get in 2022?,allam-2-7b,few-shot,True,"In 2022, Charles Leclerc had a great season. He made it to the podium 11 times, scoring 291 points with an average finish of 5.5. However, for the year 2018-2022, he had 3 wins, 11 podiums, 291 points, and an average finish of 5.5.",True,True,,425.8,2019,91,v1
+1,How many podiums did Leclerc get in 2022?,qwen/qwen3.8-27b,zero-shot,True,"Charles Leclerc secured 11 podiums in the 2022 season, based on Grand Prix results only.",True,True,,312.0,465,27,v1
+1,How many podiums did Leclerc get in 2022?,qwen/qwen3.8-27b,few-shot,True,"Charles Leclerc finished on the podium 11 times in 2022, based on Grand Prix results only.",True,True,,424.8,1860,27,v1
+1,How many podiums did Leclerc get in 2022?,openai/gpt-oss-120b,zero-shot,True,"Charles Leclerc scored **11 podiums** in the 2022 season (Grand Prix results only, no sprint races).",True,True,,696.8,471,77,v1
+1,How many podiums did Leclerc get in 2022?,openai/gpt-oss-120b,few-shot,True,Charles Leclerc recorded 11 podiums in the 2022 season. (Grand Prix results only.),True,True,,697.2,1694,44,v1
+2,And in 2020?,fallback (direct reading),-,True,"From the knowledge graph (A driver's entries, starts, wins, podiums, points and average finish (season, range or career)):
+• Driver: Charles Leclerc; First Season: 2020; Last Season: 2020; Entries: 17; Starts: 17; Wins: 0; Podiums: 2; Points: 98.0; Avg Finish: 9.88
+Scope: Grand Prix results only (no sprints). Avg_Finish = average finishing order over starts.",True,True,,0,0,0,v1
+2,And in 2020?,allam-2-7b,zero-shot,True,"In the 2020 season, Charles Leclerc participated in a total of 17 Grand Prix events. Within this season, he achieved 2 podium finishes, earning him 98 points. His average finish position for that season was 9.88. These results indicate that Leclerc had a respectable performance during the 2020 Formula 1 season. 
+
+Scope: Grand Prix results only (no sprints)
+
+Please note that the results provided only cover the 2020 season and do not include information about Leclerc's performance in 2022 or any other years.",True,False,2022,484.0,531,140,v1
+2,And in 2020?,allam-2-7b,few-shot,True,"In 2020, Charles Leclerc participated in 17 races, starting all of them. He achieved 2 podiums, scored 98 points, and had an average finish position of 9.88, based on 17 starts. However, there is no data about his performance in the 2020 season in the provided results.",True,True,,639.7,2047,81,v1
+2,And in 2020?,qwen/qwen3.8-27b,zero-shot,True,"In 2020, Charles Leclerc secured 2 podiums across 17 Grand Prix starts. He finished the season with 98.0 points and an average finishing position of 9.88.",True,True,,662.7,491,48,v1
+2,And in 2020?,qwen/qwen3.8-27b,few-shot,True,"In 2020, Charles Leclerc finished on the podium 2 times out of 17 starts, scoring 98 points with an average finish of 9.88.",True,True,,557.4,1886,42,v1
+2,And in 2020?,openai/gpt-oss-120b,zero-shot,True,In the 2020 season Charles Leclerc achieved **2 podiums**. (Grand Prix results only.),True,True,,620.3,495,61,v1
+2,And in 2020?,openai/gpt-oss-120b,few-shot,True,"Charles Leclerc scored 2 podiums in the 2020 season, finishing 17 races with an average finish of 9.88. These figures cover Grand Prix results only (no sprints).",True,True,,416.3,1718,71,v1
+3,What about Norris?,fallback (direct reading),-,True,"From the knowledge graph (A driver's entries, starts, wins, podiums, points and average finish (season, range or career)):
+• Driver: Lando Norris; First Season: 2020; Last Season: 2020; Entries: 17; Starts: 17; Wins: 0; Podiums: 1; Points: 97.0; Avg Finish: 8.29
+Scope: Grand Prix results only (no sprints). Avg_Finish = average finishing order over starts.",True,True,,0,0,0,v1
+3,What about Norris?,allam-2-7b,zero-shot,True,"In the 2020 Formula 1 season, Lando Norris, driving for McLaren, achieved the following results:
+
+Scope: Grand Prix results only
+
+Lando Norris had 17 entries and 17 starts, with 0 wins, 1 podium finish, earning him 97 points. His average finish position was 8.29.",True,False,mclaren,435.9,526,84,v1
+3,What about Norris?,allam-2-7b,few-shot,True,"In 2020, Lando Norris participated in 17 races and started all of them, securing 1 podium finish, 97 points, and an average finish position of 8.29. These figures represent Lando Norris' performance in the 2020 season only, as that's the scope of the data provided.",True,True,,508.5,2042,79,v1
+3,What about Norris?,qwen/qwen3.8-27b,zero-shot,True,"Based on the 2020 season data, Lando Norris recorded 1 podium finish and scored 97.0 points across 17 starts. These figures cover Grand Prix results only, excluding sprint races.",True,True,,452.5,485,46,v1
+3,What about Norris?,qwen/qwen3.8-27b,few-shot,True,"Lando Norris scored 1 podium in 2020, with 0 wins and 97.0 points across 17 starts.",True,True,,503.6,1880,32,v1
+3,What about Norris?,openai/gpt-oss-120b,zero-shot,True,"Lando Norris scored 1 podium in the 2020 season, with 0 wins, 17 entries and starts, 97.0 points and an average finishing position of 8.29 (Grand Prix results only).",True,True,,799.6,493,137,v1
+3,What about Norris?,openai/gpt-oss-120b,few-shot,True,"Lando Norris recorded 1 podium in the 2020 season, with 17 entries and starts, scoring 97 points and an average finish of 8.29. These figures cover Grand Prix results only.",True,True,,497.4,1716,92,v1
+4,How many points did Mercedes score in 2019?,fallback (direct reading),-,True,"From the knowledge graph (A team's races, entries, wins, podiums, points and reliability (season, range or all time)):
+• Constructor: Mercedes; First Season: 2019; Last Season: 2019; Races: 21; Entries: 42; Wins: 15; Podiums: 32; Points: 739.0; Classified: 40; Reliability: 0.952
+Scope: Reliability = classified finishes / entries (as in Milestone 2 query 2). Grand Prix points only.",True,True,,0,0,0,v1
+4,How many points did Mercedes score in 2019?,allam-2-7b,zero-shot,True,"In the 2019 Formula 1 season, the Mercedes team achieved the following results:
+
+They competed in 21 races, entered all 42 races, and secured 15 wins. Mercedes also had 32 podium finishes. Their total points tally was 739, which is derived from their 15 wins, 32 podiums, and some additional points from other positions. Their reliability was 0.952, indicating a high level of consistency throughout the season.
+
+Please note that these figures are based on Grand Prix results only.",True,True,,1142.2,510,129,v1
+4,How many points did Mercedes score in 2019?,allam-2-7b,few-shot,True,"In the 2019 season, Mercedes achieved a total of 32 podiums, 15 wins, and 739 points. Their reliability was 0.952, which indicates a high number of classified finishes. However, the question asked about the points scored in 2019, which is 739 points.",True,True,,415.3,2026,79,v1
+4,How many points did Mercedes score in 2019?,qwen/qwen3.8-27b,zero-shot,True,Mercedes scored 739.0 points in the 2019 season. These figures cover Grand Prix results only.,True,True,,498.2,474,28,v1
+4,How many points did Mercedes score in 2019?,qwen/qwen3.8-27b,few-shot,True,"Mercedes scored 739.0 points in 2019, based on Grand Prix results only.",True,True,,1423.1,1869,25,v1
+4,How many points did Mercedes score in 2019?,openai/gpt-oss-120b,zero-shot,True,Mercedes scored **739.0 points** in the 2019 season (Grand Prix points only).,True,True,,1580.4,476,63,v1
+4,How many points did Mercedes score in 2019?,openai/gpt-oss-120b,few-shot,True,Mercedes scored 739.0 points in the 2019 season (Grand Prix points only).,True,True,,650.3,1699,52,v1
+5,How reliable was Williams between 2014 and 2021?,fallback (direct reading),-,True,"From the knowledge graph (A team's races, entries, wins, podiums, points and reliability (season, range or all time)):
+• Constructor: Williams; First Season: 2014; Last Season: 2021; Races: 160; Entries: 320; Wins: 0; Podiums: 16; Points: 829.0; Classified: 266; Reliability: 0.831
+Scope: Reliability = classified finishes / entries (as in Milestone 2 query 2). Grand Prix points only.",True,True,,0,0,0,v1
+5,How reliable was Williams between 2014 and 2021?,allam-2-7b,zero-shot,True,"Based on the provided results, we can analyze Williams' reliability between 2014 and 2021. In this period, Williams participated in 320 races and achieved a reliability rate of 0.831, which means they finished 83.1% of their races. 
+
+Scope: Reliability is calculated based on classified finishes divided by entries, considering only Grand Prix results.",True,True,,440.2,529,92,v1
+5,How reliable was Williams between 2014 and 2021?,allam-2-7b,few-shot,True,"In the period from 2014 to 2021, Williams achieved a reliability of 0.831. This means that 83.1% of their races were completed. The team had 320 entries, 266 classified finishes, and scored 829 points. 
+
+The scope of these figures is Grand Prix results only.",True,True,,702.3,2045,84,v1
+5,How reliable was Williams between 2014 and 2021?,qwen/qwen3.8-27b,zero-shot,True,"Between 2014 and 2021, Williams demonstrated a reliability rate of 83.1%, finishing 266 of their 320 entries in the Grand Prix. Over this period, the team accumulated 829.0 points and secured 16 podiums, though they did not record any wins.",True,True,,454.8,489,73,v1
+5,How reliable was Williams between 2014 and 2021?,qwen/qwen3.8-27b,few-shot,True,"Between 2014 and 2021, Williams finished 266 of its 320 entries, giving a reliability of 83.1%. Over that span the team scored 829.0 points and 16 podiums, with no wins.",True,True,,893.8,1884,62,v1
+5,How reliable was Williams between 2014 and 2021?,openai/gpt-oss-120b,zero-shot,True,Williams’ reliability between 2014 and 2021 was about 83.1 % (classified finishes 266 out of 320 entries). This figure covers Grand Prix results only (points‑scoring races).,True,True,,582.6,487,89,v1
+5,How reliable was Williams between 2014 and 2021?,openai/gpt-oss-120b,few-shot,True,"Between 2014 and 2021 Williams entered 320 Grand Prix starts, classified 266 of them, giving a reliability of 0.831 (about 83.1%). This figure reflects Grand Prix results only.",True,True,,452.0,1710,75,v1
+6,"Who finished ahead more often, Norris or Ricciardo at McLaren?",fallback (direct reading),-,True,"From the knowledge graph (Two drivers in the races both entered: who finished ahead, points (optionally as teammates)):
+• Driver 1: Lando Norris; Driver 2: Daniel Ricciardo; First Season: 2021; Last Season: 2022; Shared Races: 44; Races As Teammates: 44; Driver 1 Ahead: 32; Driver 2 Ahead: 12; Driver 1 Points: 276.0; Driver 2 Points: 148.0
+Scope: Only races both drivers entered. 'Ahead' compares finishing order (positionOrder). Points are from those shared races only.",True,True,,0,0,0,v1
+6,"Who finished ahead more often, Norris or Ricciardo at McLaren?",allam-2-7b,zero-shot,True,"Based on the provided results, we can see that Lando Norris finished ahead of Daniel Ricciardo in 32 out of 44 shared races, while Ricciardo finished ahead in 12 races. In terms of points, Norris scored 276 points, while Ricciardo had 148 points. So, Lando Norris finished ahead more often and scored more points during their head-to-head encounters at McLaren. The scope of these figures is Grand Prix results only.",True,True,,424.8,579,109,v1
+6,"Who finished ahead more often, Norris or Ricciardo at McLaren?",allam-2-7b,few-shot,True,"In the head-to-head comparison of Lando Norris and Daniel Ricciardo during their shared races at McLaren, Lando Norris finished ahead of Daniel Ricciardo in 32 out of 44 races, while Ricciardo was ahead in 12 races. Lando Norris scored 276 points, and Daniel Ricciardo scored 148 points. These figures are from their shared races at McLaren in 2021 and 2022.",True,True,,491.9,2095,108,v1
+6,"Who finished ahead more often, Norris or Ricciardo at McLaren?",qwen/qwen3.8-27b,zero-shot,True,"In the 44 races where both Lando Norris and Daniel Ricciardo were teammates at McLaren from 2021 to 2022, Norris finished ahead of Ricciardo 32 times, compared to Ricciardo's 12.",True,True,,394.7,527,53,v1
+6,"Who finished ahead more often, Norris or Ricciardo at McLaren?",qwen/qwen3.8-27b,few-shot,True,"Lando Norris finished ahead of Daniel Ricciardo in 32 of their 44 shared races as McLaren teammates, compared to 12 for Ricciardo.",True,True,,560.2,1922,34,v1
+6,"Who finished ahead more often, Norris or Ricciardo at McLaren?",openai/gpt-oss-120b,zero-shot,True,"Lando Norris finished ahead of his teammate more often – he was ahead in **32** of the **44** shared McLaren races, while Daniel Ricciardo was ahead in **12**. (Scope: only the Grand Prix races where both drivers entered.)",True,True,,1000.1,532,130,v1
+6,"Who finished ahead more often, Norris or Ricciardo at McLaren?",openai/gpt-oss-120b,few-shot,True,"Lando Norris finished ahead of Daniel Ricciardo in 32 of the 44 races they both entered for McLaren, while Ricciardo was ahead in 12 races. This comparison covers only the shared McLaren races (2021‑2022).",True,True,,1252.6,1755,91,v1
+7,"Who out-qualified whom more in 2022, Leclerc or Sainz?",fallback (direct reading),-,True,"From the knowledge graph (Two drivers' qualifying battle in sessions both took part in):
+• Driver 1: Charles Leclerc; Driver 2: Carlos Sainz; First Season: 2022; Last Season: 2022; Shared Sessions: 22; Driver 1 Ahead: 15; Driver 2 Ahead: 7
+Scope: Qualifying data exists only from 1994.",True,True,,0,0,0,v1
+7,"Who out-qualified whom more in 2022, Leclerc or Sainz?",allam-2-7b,zero-shot,True,"In the 2022 season, Charles Leclerc out-qualified Carlos Sainz in 15 out of the 22 shared sessions they participated in together. So, based on the provided data, Leclerc out-qualified Sainz more often than Sainz out-qualified Leclerc in their head-to-head comparison during the 2022 Formula 1 season. 
+
+Scope: Qualifying results from 1994 to 2022 for Leclerc and Sainz.",False,True,,516.6,499,121,v1
+7,"Who out-qualified whom more in 2022, Leclerc or Sainz?",allam-2-7b,few-shot,True,"In the head-to-head comparison of Sebastian Vettel's drivers, Charles Leclerc was ahead of Carlos Sainz in qualifying during their shared sessions in 2022, with Leclerc leading by 15 positions and Sainz trailing by 7 positions. These figures are based on the qualifying results from 1994 to 2022. The scope of these figures is Grand Prix results only.",True,False,vettel,488.3,2015,96,v1
+7,"Who out-qualified whom more in 2022, Leclerc or Sainz?",qwen/qwen3.8-27b,zero-shot,True,"In 2022, Charles Leclerc out-qualified Carlos Sainz in 15 of their 22 shared qualifying sessions, while Sainz was faster in 7.",True,True,,435.3,462,42,v1
+7,"Who out-qualified whom more in 2022, Leclerc or Sainz?",qwen/qwen3.8-27b,few-shot,True,"In the 22 qualifying sessions they shared in 2022, Charles Leclerc out-qualified Carlos Sainz 15 times to 7.",True,True,,498.9,1857,36,v1
+7,"Who out-qualified whom more in 2022, Leclerc or Sainz?",openai/gpt-oss-120b,zero-shot,True,"In the 2022 season, Charles Leclerc out‑qualified Carlos Sainz in 15 of their 22 shared qualifying sessions, while Sainz was ahead of Leclerc in 7 sessions. (Scope: qualifying data for the 2022 season.)",True,True,,864.9,468,157,v1
+7,"Who out-qualified whom more in 2022, Leclerc or Sainz?",openai/gpt-oss-120b,few-shot,True,"In the 2022 season Charles Leclerc was ahead of Carlos Sainz in qualifying 15 times, while Sainz was ahead of Leclerc only 7 times, so Leclerc out‑qualified Sainz more often. (Qualifying data only.)",True,True,,597.9,1691,93,v1
+8,Who won the 2019 German Grand Prix?,fallback (direct reading),-,True,"From the knowledge graph (Winner and podium of one race):
+• Season: 2019; Race: German Grand Prix; Circuit: Hockenheimring; Position: 1; Driver: Max Verstappen; Constructor: Red Bull; Points: 26.0
+• Season: 2019; Race: German Grand Prix; Circuit: Hockenheimring; Position: 2; Driver: Sebastian Vettel; Constructor: Ferrari; Points: 18.0
+• Season: 2019; Race: German Grand Prix; Circuit: Hockenheimring; Position: 3; Driver: Daniil Kvyat; Constructor: Toro Rosso; Points: 15.0",True,True,,0,0,0,v1
+8,Who won the 2019 German Grand Prix?,allam-2-7b,zero-shot,True,"In the 2019 German Grand Prix, held at the Hockenheimring, the race results were as follows:
+
+Max Verstappen from Red Bull Racing secured the first position, earning 26 points. Sebastian Vettel from Ferrari came in second place, earning 18 points. Daniil Kvyat from Toro Rosso finished third, earning 15 points.
+
+The scope of these figures is the Formula 1 World Championship results for the 2019 German Grand Prix at the Hockenheimring circuit.",True,True,,423.6,642,124,v1
+8,Who won the 2019 German Grand Prix?,allam-2-7b,few-shot,True,"In the 2019 German Grand Prix at Hockenheimring, Sebastian Vettel finished 2nd for Ferrari, Daniil Kvyat finished 3rd for Toro Rosso, and Max Verstappen didn't participate in this race. The scope of these results is Grand Prix only.",True,True,,448.3,2158,72,v1
+8,Who won the 2019 German Grand Prix?,qwen/qwen3.8-27b,zero-shot,True,"Max Verstappen won the 2019 German Grand Prix at the Hockenheimring, finishing ahead of Sebastian Vettel and Daniil Kvyat. These results are from the Formula 1 World Championship data covering 1950-2024.",True,True,,555.0,580,57,v1
+8,Who won the 2019 German Grand Prix?,qwen/qwen3.8-27b,few-shot,True,"Max Verstappen won the 2019 German Grand Prix at Hockenheimring for Red Bull, with Sebastian Vettel (Ferrari) and Daniil Kvyat (Toro Rosso) completing the podium.",True,True,,608.6,1975,46,v1
+8,Who won the 2019 German Grand Prix?,openai/gpt-oss-120b,zero-shot,True,The 2019 German Grand Prix at the Hockenheimring was won by Max Verstappen (Red Bull). (Grand Prix results only.),True,True,,676.4,572,68,v1
+8,Who won the 2019 German Grand Prix?,openai/gpt-oss-120b,few-shot,True,"Max Verstappen won the 2019 German Grand Prix for Red Bull, earning 26 points. This is based on Formula 1 World Championship data (1950‑2024).",True,True,,576.7,1795,59,v1
+9,Where did Russell finish at the 2022 São Paulo Grand Prix?,fallback (direct reading),-,True,"From the knowledge graph (One driver's result in one race (grid, finish, points, status)):
+• Season: 2022; Race: São Paulo Grand Prix; Driver: George Russell; Constructor: Mercedes; Grid: 1; Position: 1; Position Text: 1; Points: 26.0; Laps: 71; Status: Finished
+Scope: Position is empty when the driver was not classified; Status says why. Grid 0 = pit-lane start.",True,True,,0,0,0,v1
+9,Where did Russell finish at the 2022 São Paulo Grand Prix?,allam-2-7b,zero-shot,True,"In the 2022 São Paulo Grand Prix, George Russell finished in 1st position with a grid position of 1, earning 26 points over 71 laps. His status was marked as 'Finished'. The scope of these figures is Grand Prix results only.",True,True,,384.3,533,63,v1
+9,Where did Russell finish at the 2022 São Paulo Grand Prix?,allam-2-7b,few-shot,True,"In the 2022 São Paulo Grand Prix, George Russell started from Pole Position (Grid: 1) and finished 1st, earning 26 points. He completed 71 laps and finished the race, with a status of ""Finished"". These results are from the 2022 season, focusing on the Grand Prix events only.",True,True,,793.2,2049,80,v1
+9,Where did Russell finish at the 2022 São Paulo Grand Prix?,qwen/qwen3.8-27b,zero-shot,True,"George Russell finished in 1st place at the 2022 São Paulo Grand Prix, starting from the 1st grid position. This result, which includes his 26.0 points and 71 laps completed, reflects his classified finish in that specific race.",True,True,,688.7,490,58,v1
+9,Where did Russell finish at the 2022 São Paulo Grand Prix?,qwen/qwen3.8-27b,few-shot,True,"George Russell started from pole (grid 1) and won the 2022 São Paulo Grand Prix, finishing in position 1 for Mercedes with 26.0 points.",True,True,,887.7,1885,39,v1
+9,Where did Russell finish at the 2022 São Paulo Grand Prix?,openai/gpt-oss-120b,zero-shot,True,George Russell finished **1st** at the 2022 São Paulo Grand Prix (Grand Prix results only).,True,True,,441.1,499,49,v1
+9,Where did Russell finish at the 2022 São Paulo Grand Prix?,openai/gpt-oss-120b,few-shot,True,"George Russell started from pole and finished 1st at the 2022 São Paulo Grand Prix, earning 26 points. This is based on Grand Prix results only.",True,True,,465.0,1722,57,v1
+10,How many Grands Prix have been held at Spa?,fallback (direct reading),-,True,"From the knowledge graph (Where a circuit is, how many Grands Prix it hosted, first and last year):
+• Circuit: Circuit de Spa-Francorchamps; Location: Spa; Country: Belgium; Races Held: 57; First Race: 1950; Last Race: 2024; Grand Prix Names: ['Belgian Grand Prix']
+Scope: World Championship rounds 1950-2024.",True,True,,0,0,0,v1
+10,How many Grands Prix have been held at Spa?,allam-2-7b,zero-shot,True,"In the context of the World Championship rounds from 1950 to 2024, Spa has hosted a total of 57 Grands Prix. The first race took place in 1950 and the last one is scheduled for 2024. The Belgian Grand Prix is one of the events held at this renowned circuit.",True,True,,452.6,480,77,v1
+10,How many Grands Prix have been held at Spa?,allam-2-7b,few-shot,True,"In regards to the Spa circuit, there have been a total of 57 Formula 1 races held there. The first race took place in 1950, and the last race happened in 2024. The Belgian Grand Prix is one of the races held at Spa.",True,True,,456.1,1996,64,v1
+10,How many Grands Prix have been held at Spa?,qwen/qwen3.8-27b,zero-shot,True,"According to our data for World Championship rounds from 1950 to 2024, the Circuit de Spa-Francorchamps in Belgium has hosted 57 Grands Prix.",True,True,,613.0,439,41,v1
+10,How many Grands Prix have been held at Spa?,qwen/qwen3.8-27b,few-shot,True,"Spa has hosted 57 World Championship Grands Prix, all under the name Belgian Grand Prix, from 1950 through 2024.",True,True,,596.7,1834,35,v1
+10,How many Grands Prix have been held at Spa?,openai/gpt-oss-120b,zero-shot,True,Spa has hosted 57 World Championship Grand Prix events (from 1950 through 2024). This count covers only the official World Championship rounds in that period.,True,True,,755.2,452,72,v1
+10,How many Grands Prix have been held at Spa?,openai/gpt-oss-120b,few-shot,True,Spa has hosted 57 World Championship Grands Prix between 1950 and 2024. (World Championship rounds 1950‑2024),True,True,,663.7,1675,62,v1
+11,Where is the Hungaroring?,fallback (direct reading),-,True,"From the knowledge graph (Where a circuit is, how many Grands Prix it hosted, first and last year):
+• Circuit: Hungaroring; Location: Budapest; Country: Hungary; Races Held: 39; First Race: 1986; Last Race: 2024; Grand Prix Names: ['Hungarian Grand Prix']
+Scope: World Championship rounds 1950-2024.",True,True,,0,0,0,v1
+11,Where is the Hungaroring?,allam-2-7b,zero-shot,True,"The Hungaroring is a race circuit located in Budapest, Hungary. It has hosted 39 Grand Prix events, including the Hungarian Grand Prix. The first race took place in 1986, and the last one is scheduled for 2024, within the scope of the World Championship rounds from 1950 to 2024.",True,True,,1194.5,463,80,v1
+11,Where is the Hungaroring?,allam-2-7b,few-shot,True,"The Hungaroring, located in Budapest, Hungary, has hosted 39 Formula 1 races. The first race there took place in 1986, and the last race was in 2024. The circuit is known for hosting the Hungarian Grand Prix.",True,True,,577.6,1979,61,v1
+11,Where is the Hungaroring?,qwen/qwen3.8-27b,zero-shot,True,"The Hungaroring is located in Budapest, Hungary. It has hosted 39 Hungarian Grand Prix races between 1986 and 2024, based on World Championship data from 1950 to 2024.",True,True,,551.7,425,53,v1
+11,Where is the Hungaroring?,qwen/qwen3.8-27b,few-shot,True,"The Hungaroring is located in Budapest, Hungary. It has hosted 39 World Championship rounds, from its first race in 1986 to its most recent in 2024.",True,True,,446.1,1820,43,v1
+11,Where is the Hungaroring?,openai/gpt-oss-120b,zero-shot,True,"The Hungaroring is located in Budapest, Hungary (see World Championship rounds 1950‑2024).",True,True,,782.7,442,68,v1
+11,Where is the Hungaroring?,openai/gpt-oss-120b,few-shot,True,"The Hungaroring is located in Budapest, Hungary. This information comes from World Championship data covering 1950‑2024.",True,True,,699.2,1665,40,v1
+12,How many poles did Verstappen take in 2023?,fallback (direct reading),-,True,"From the knowledge graph (A driver's poles, Q3 appearances, front rows and average qualifying position):
+• Driver: Max Verstappen; First Season: 2023; Last Season: 2023; Sessions: 22; Poles: 13; Front Rows: 16; Q3 Appearances: 19; Avg Qualifying Position: 3.0
+Scope: Qualifying data exists only from 1994. Pole = qualifying position 1 (not the grid, which penalties can change). Q3 exists only from 2006.",True,True,,0,0,0,v1
+12,How many poles did Verstappen take in 2023?,allam-2-7b,zero-shot,True,"Based on the provided results, Max Verstappen achieved 13 poles in the 2023 season. In the context of your question about poles in 2023, the answer is:
+
+In the 2023 Formula 1 season, Max Verstappen secured 13 pole positions, which is a remarkable achievement. Please note that the data provided only goes up to 2023, so we can't provide information on poles in later years. The scope of these figures includes qualifying data from 1994 to the 2023 season.",True,True,,436.8,509,130,v1
+12,How many poles did Verstappen take in 2023?,allam-2-7b,few-shot,True,"In 2023, Max Verstappen achieved 13 pole positions, which means he started from the front row of the grid 16 times. He also made 19 Q3 appearances, indicating he was in the top 10 in qualifying 90% of the time. The average qualifying position for Max Verstappen was 3.0. The scope of these figures is Grand Prix results only.",True,False,10; 90%,461.8,2025,93,v1
+12,How many poles did Verstappen take in 2023?,qwen/qwen3.8-27b,zero-shot,True,"Max Verstappen took 13 poles in the 2023 season. These figures are based on qualifying data, where a pole is defined as finishing in qualifying position 1, regardless of any subsequent grid penalties.",True,True,,448.2,470,46,v1
+12,How many poles did Verstappen take in 2023?,qwen/qwen3.8-27b,few-shot,True,"Max Verstappen took 13 poles in 2023, out of 22 qualifying sessions.",True,True,,581.6,1865,24,v1
+12,How many poles did Verstappen take in 2023?,openai/gpt-oss-120b,zero-shot,True,Max Verstappen secured **13 poles** in the 2023 season. (Qualifying data covers Grand Prix sessions from 1994 onward.),True,True,,680.4,478,69,v1
+12,How many poles did Verstappen take in 2023?,openai/gpt-oss-120b,few-shot,True,Max Verstappen took 13 poles in the 2023 season. (Qualifying data only.),True,True,,470.4,1701,43,v1
+13,Which driver gained the most places from the grid at Monza in 2021?,fallback (direct reading),-,True,"From the knowledge graph (Drivers who gained the most places from grid to finish in one race):
+• Season: 2021; Race: Italian Grand Prix; Driver: Valtteri Bottas; Grid: 19; Finish: 3; Places Gained: 16
+• Season: 2021; Race: Italian Grand Prix; Driver: George Russell; Grid: 14; Finish: 9; Places Gained: 5
+• Season: 2021; Race: Italian Grand Prix; Driver: Sergio Pérez; Grid: 8; Finish: 5; Places Gained: 3
+• Season: 2021; Race: Italian Grand Prix; Driver: Robert Kubica; Grid: 17; Finish: 14; Places Gained: 3
+• Season: 2021; Race: Italian Grand Prix; Driver: Mick Schumacher; Grid: 18; Finish: 15; Places Gained: 3
+Scope: Classified finishers only; pit-lane starters (grid 0) are excluded.",True,True,,0,0,0,v1
+13,Which driver gained the most places from the grid at Monza in 2021?,allam-2-7b,zero-shot,True,"In the 2021 Italian Grand Prix, the driver who gained the most places from the grid is Mick Schumacher. Starting from 18th place, he advanced to 15th position, gaining 3 spots. The scope of these figures is focused on the 2021 Italian Grand Prix and the classified finishers only.",False,True,,483.2,748,77,v1
+13,Which driver gained the most places from the grid at Monza in 2021?,allam-2-7b,few-shot,True,"In the 2021 Italian Grand Prix, Robert Kubica started 17th (Grid 17) and finished 14th, gaining 3 positions. Mick Schumacher started 18th (Grid 18) and finished 15th, also gaining 3 positions. 
+
+These results are from the Italian Grand Prix in 2021, focusing on Grand Prix results only.",False,True,,565.8,2264,94,v1
+13,Which driver gained the most places from the grid at Monza in 2021?,qwen/qwen3.8-27b,zero-shot,True,"Valtteri Bottas gained the most places from the grid at the 2021 Italian Grand Prix, moving up 16 spots to finish 3rd after starting 19th. These figures cover classified finishers only, excluding pit-lane starters.",True,True,,469.5,674,56,v1
+13,Which driver gained the most places from the grid at Monza in 2021?,qwen/qwen3.8-27b,few-shot,True,"Valtteri Bottas gained the most places at the 2021 Italian Grand Prix, moving up 16 spots from grid position 19 to finish 3rd.",True,True,,600.8,2069,39,v1
+13,Which driver gained the most places from the grid at Monza in 2021?,openai/gpt-oss-120b,zero-shot,True,"The driver who gained the most places from the grid at the 2021 Italian Grand Prix in Monza was **Valtteri Bottas**, moving from **grid 19** to **finish 3**, a gain of **16 places**.  
+*Scope: Classified finishers only; pit‑lane starters are excluded.*",True,True,,523.8,655,111,v1
+13,Which driver gained the most places from the grid at Monza in 2021?,openai/gpt-oss-120b,few-shot,True,"Valtteri Bottas made the biggest jump at Monza in 2021, climbing from 19th on the grid to 3rd place – a gain of 16 places. (Classified finishers only.)",True,True,,1186.9,1878,80,v1
+14,Who was on pole for the 2022 Monaco Grand Prix?,fallback (direct reading),-,True,"From the knowledge graph (Qualifying order of one race (top 10, or one driver's session)):
+• Season: 2022; Race: Monaco Grand Prix; Qualifying Position: 1; Driver: Charles Leclerc; Constructor: Ferrari; Q1: 1:12.569; Q2: 1:11.864; Q3: 1:11.376
+• Season: 2022; Race: Monaco Grand Prix; Qualifying Position: 2; Driver: Carlos Sainz; Constructor: Ferrari; Q1: 1:12.616; Q2: 1:12.074; Q3: 1:11.601
+• Season: 2022; Race: Monaco Grand Prix; Qualifying Position: 3; Driver: Sergio Pérez; Constructor: Red Bull; Q1: 1:13.004; Q2: 1:11.954; Q3: 1:11.629
+• Season: 2022; Race: Monaco Grand Prix; Qualifying Position: 4; Driver: Max Verstappen; Constructor: Red Bull; Q1: 1:12.993; Q2: 1:12.117; Q3: 1:11.666
+• Season: 2022; Race: Monaco Grand Prix; Qualifying Position: 5; Driver: Lando Norris; Constructor: McLaren; Q1: 1:12.927; Q2: 1:12.266; Q3: 1:11.849
+• Season: 2022; Race: Monaco Grand Prix; Qualifying Position: 6; Driver: George Russell; Constructor: Mercedes; Q1: 1:12.787; Q2: 1:12.617; Q3: 1:12.112
+• Season: 2022; Race: Monaco Grand Prix; Qualifying Position: 7; Driver: Fernando Alonso; Constructor: Alpine F1 Team; Q1: 1:13.394; Q2: 1:12.688; Q3: 1:12.247
+• Season: 2022; Race: Monaco Grand Prix; Qualifying Position: 8; Driver: Lewis Hamilton; Constructor: Mercedes; Q1: 1:13.444; Q2: 1:12.595; Q3: 1:12.560
+• Season: 2022; Race: Monaco Grand Prix; Qualifying Position: 9; Driver: Sebastian Vettel; Constructor: Aston Martin; Q1: 1:13.313; Q2: 1:12.613; Q3: 1:12.732
+• Season: 2022; Race: Monaco Grand Prix; Qualifying Position: 10; Driver: Esteban Ocon; Constructor: Alpine F1 Team; Q1: 1:12.848; Q2: 1:12.528; Q3: 1:13.047
+Scope: Qualifying data exists only from 1994.",True,True,,0,0,0,v1
+14,Who was on pole for the 2022 Monaco Grand Prix?,allam-2-7b,zero-shot,True,"In the 2022 Monaco Grand Prix, Charles Leclerc secured the pole position with a time of 1:11.994, representing the fastest lap time achieved during qualifying. The driver who finished second was Carlos Sainz Jr., driving for Scuderia Ferrari, with a time of 1:12.243. Esteban Ocon, driving for Alpine F1 Team, secured the third position with a time of 1:12.449. 
+
+The scope of these figures is the qualifying results for the 2022 Monaco Grand Prix.",True,False,11.994; 12.243; 12.449,437.6,1524,135,v1
+14,Who was on pole for the 2022 Monaco Grand Prix?,allam-2-7b,few-shot,True,"In the 2022 Monaco Grand Prix, Kimi Räikon was 10th in the race, with a Q1 time of 1:12.848, Q2 time of 1:12.528, and Q3 time of 1:13.047.
+
+
+Scope: Grand Prix results only",False,True,,492.8,3040,84,v1
+14,Who was on pole for the 2022 Monaco Grand Prix?,qwen/qwen3.8-27b,zero-shot,True,"Charles Leclerc took pole position for the 2022 Monaco Grand Prix with a best lap time of 1:11.376 in Q3. This data is based on qualifying results, which are available in our records from 1994 onwards.",True,True,,487.4,1405,59,v1
+14,Who was on pole for the 2022 Monaco Grand Prix?,qwen/qwen3.8-27b,few-shot,True,"Charles Leclerc took pole for the 2022 Monaco Grand Prix, setting a Q3 time of 1:11.376 for Ferrari.",True,True,,673.9,2800,36,v1
+14,Who was on pole for the 2022 Monaco Grand Prix?,openai/gpt-oss-120b,zero-shot,True,"Charles Leclerc took pole for the 2022 Monaco Grand Prix, driving for Ferrari (Qualifying Position 1). (Qualifying data for this Grand Prix only.)",True,True,,687.0,1211,66,v1
+14,Who was on pole for the 2022 Monaco Grand Prix?,openai/gpt-oss-120b,few-shot,True,"Charles Leclerc took pole for the 2022 Monaco Grand Prix, posting a best lap of 1:11.376. (Qualifying data exists only from 1994.)",True,True,,1100.7,2434,71,v1
+15,What was the fastest pit stop at the 2023 Qatar Grand Prix?,fallback (direct reading),-,True,"From the knowledge graph (The fastest pit stops of one race):
+• Season: 2023; Race: Qatar Grand Prix; Driver: Oscar Piastri; Stop: 3; Lap: 43; Duration: 27.489
+• Season: 2023; Race: Qatar Grand Prix; Driver: Charles Leclerc; Stop: 3; Lap: 43; Duration: 27.513
+• Season: 2023; Race: Qatar Grand Prix; Driver: Yuki Tsunoda; Stop: 2; Lap: 22; Duration: 27.596
+• Season: 2023; Race: Qatar Grand Prix; Driver: Lando Norris; Stop: 2; Lap: 27; Duration: 27.611
+• Season: 2023; Race: Qatar Grand Prix; Driver: Lando Norris; Stop: 3; Lap: 44; Duration: 27.677
+Scope: Pit-stop data exists only from 2011. Duration is the total pit-lane time in seconds, not the stationary time.",True,True,,0,0,0,v1
+15,What was the fastest pit stop at the 2023 Qatar Grand Prix?,allam-2-7b,zero-shot,True,"In the 2023 Qatar Grand Prix, the fastest pit stops occurred during lap 43 of the race. Lap 43 saw Yuki Tsunoda complete a stop in 27.596 seconds, making it the fastest pit stop of the race. The driver involved in this pit stop was Yuki Tsunoda. 
+
+Scope: Pit stop durations from the 2023 Qatar Grand Prix only.",False,True,,430.1,758,97,v1
+15,What was the fastest pit stop at the 2023 Qatar Grand Prix?,allam-2-7b,few-shot,True,"In the 2023 Qatar Grand Prix, Lando Norris had the fastest pit stop, completing 27 laps in 27.611 seconds. The next fastest pit stop belonged to Lando Norris, who made 3 pit stops, completing 44 laps in 27.677 seconds. The data for 2023 Qatar Grand Prix does not include information about pit stops for Sebastian Vettel in 2013. 
+
+Scope: Grand Prix results only.",False,False,2013; vettel,471.0,2274,116,v1
+15,What was the fastest pit stop at the 2023 Qatar Grand Prix?,qwen/qwen3.8-27b,zero-shot,True,"The fastest pit stop at the 2023 Qatar Grand Prix was recorded by Oscar Piastri on lap 43, with a total pit-lane time of 27.489 seconds. Please note that these figures represent the total time in the pit lane, not just the stationary duration.",True,True,,619.6,709,65,v1
+15,What was the fastest pit stop at the 2023 Qatar Grand Prix?,qwen/qwen3.8-27b,few-shot,True,"The fastest pit stop at the 2023 Qatar Grand Prix was Oscar Piastri's third stop on lap 43, with a total pit-lane time of 27.489 seconds.",True,True,,1144.8,2104,46,v1
+15,What was the fastest pit stop at the 2023 Qatar Grand Prix?,openai/gpt-oss-120b,zero-shot,True,"The quickest pit‑lane stop at the 2023 Qatar Grand Prix was by Oscar Piastri, his third stop on lap 43, timed at 27.489 seconds. (Pit‑stop data covers races from 2011 onward and reflects total pit‑lane time.)",True,True,,672.2,662,92,v1
+15,What was the fastest pit stop at the 2023 Qatar Grand Prix?,openai/gpt-oss-120b,few-shot,True,"The quickest pit‑stop at the 2023 Qatar Grand Prix was Oscar Piastri’s third stop on lap 43, lasting 27.489 seconds. (Pit‑stop data only.)",True,True,,803.2,1885,111,v1
+16,How many times did Hamilton pit at the 2021 Abu Dhabi Grand Prix?,fallback (direct reading),-,True,"From the knowledge graph (How many pit stops each driver (or one driver) made in one race, and on which laps):
+• Season: 2021; Race: Abu Dhabi Grand Prix; Driver: Lewis Hamilton; Stops: 1; Stop Laps: [14]; Fastest Stop s: 21.595
+Scope: Pit-stop data exists only from 2011.",True,True,,0,0,0,v1
+16,How many times did Hamilton pit at the 2021 Abu Dhabi Grand Prix?,allam-2-7b,zero-shot,True,"In the 2021 Abu Dhabi Grand Prix, Lewis Hamilton made one pit stop. He did this on lap 14 and achieved the fastest pit stop time of 21.595 seconds. 
+
+Scope: Pit-stop data from 2011 onwards.",True,True,,544.0,505,67,v1
+16,How many times did Hamilton pit at the 2021 Abu Dhabi Grand Prix?,allam-2-7b,few-shot,True,"In the 2021 Abu Dhabi Grand Prix, Lewis Hamilton made one pit stop on lap 14. His fastest pit stop took 21.595 seconds. However, the results do not provide information about the number of pit stops for Lewis Hamilton at this race.",True,True,,494.5,2021,63,v1
+16,How many times did Hamilton pit at the 2021 Abu Dhabi Grand Prix?,qwen/qwen3.8-27b,zero-shot,True,"Lewis Hamilton made 1 pit stop during the 2021 Abu Dhabi Grand Prix, which occurred on lap 14. This data is based on pit-stop records available from 2011 onwards.",True,True,,678.5,460,45,v1
+16,How many times did Hamilton pit at the 2021 Abu Dhabi Grand Prix?,qwen/qwen3.8-27b,few-shot,True,"Lewis Hamilton made 1 pit stop at the 2021 Abu Dhabi Grand Prix, on lap 14.",True,True,,419.8,1855,26,v1
+16,How many times did Hamilton pit at the 2021 Abu Dhabi Grand Prix?,openai/gpt-oss-120b,zero-shot,True,"Lewis Hamilton made **1** pit stop at the 2021 Abu Dhabi Grand Prix, which came on lap 14. (Pit‑stop figures are available only from the 2011 season onward.)",True,True,,512.1,471,113,v1
+16,How many times did Hamilton pit at the 2021 Abu Dhabi Grand Prix?,openai/gpt-oss-120b,few-shot,True,Lewis Hamilton made 1 pit stop at the 2021 Abu Dhabi Grand Prix (on lap 14). This figure comes from pit‑stop data (available from 2011) for that race.,True,True,,657.6,1694,67,v1
+17,"On average, how many stops per race did Norris make in 2023?",fallback (direct reading),-,True,"From the knowledge graph (A driver's average number of pit stops per race in a season / range):
+• Driver: Lando Norris; First Season: 2023; Last Season: 2023; Races With Stops: 21; Total Stops: 52; Avg Stops Per Race: 2.48; Fastest Stop s: 18.076
+Scope: Pit-stop data exists only from 2011. Races in which the driver made no stop are not counted.",True,True,,0,0,0,v1
+17,"On average, how many stops per race did Norris make in 2023?",allam-2-7b,zero-shot,True,"Based on the provided data, Lando Norris had 21 races with stops in the 2023 season. Out of those races, he made a total of 52 pit stops. To find the average number of stops per race, we divide the total stops by the number of races with stops:
+
+52 stops / 21 races = 2.48 stops per race
+
+So, on average, Lando Norris made 2.48 stops per race in the 2023 season. The scope of these figures includes all races from the 2023 season.",True,True,,423.2,498,132,v1
+17,"On average, how many stops per race did Norris make in 2023?",allam-2-7b,few-shot,True,"In 2023, Lando Norris had 21 races where he made pit stops, accumulating 52 stops throughout the season. His average number of stops per race that year was 2.48, and his fastest pit stop time was 18.076 seconds. However, there is no data for Lando Norris in 2023, so we cannot provide information about pit stops in the 2023 season.",True,True,,470.9,2014,101,v1
+17,"On average, how many stops per race did Norris make in 2023?",qwen/qwen3.8-27b,zero-shot,True,"Lando Norris averaged 2.48 pit stops per race in 2023. Please note that this figure is based on the 21 races where he made at least one stop, as races with no stops are not included in the calculation.",True,True,,688.4,459,54,v1
+17,"On average, how many stops per race did Norris make in 2023?",qwen/qwen3.8-27b,few-shot,True,"Lando Norris averaged 2.48 pit stops per race in 2023, based on 21 races in which he made at least one stop.",True,True,,764.8,1854,36,v1
+17,"On average, how many stops per race did Norris make in 2023?",openai/gpt-oss-120b,zero-shot,True,Lando Norris averaged **2.48** pit stops per race in the 2023 season. (This figure comes from pit‑stop data that only covers races from 2011 onward and counts only the races where he actually made a stop.),True,True,,715.7,468,116,v1
+17,"On average, how many stops per race did Norris make in 2023?",openai/gpt-oss-120b,few-shot,True,"Lando Norris averaged 2.48 pit stops per race in the 2023 season. (Pit‑stop data only, covering races where he made at least one stop.)",True,True,,666.3,1691,69,v1
+18,Who scored the most points in 2016?,fallback (direct reading),-,True,"From the knowledge graph (Top Grand Prix points scorers (and their wins) in a season or range):
+• Driver: Nico Rosberg; Points: 385.0; Wins: 9; First Season: 2016; Last Season: 2016
+• Driver: Lewis Hamilton; Points: 380.0; Wins: 10; First Season: 2016; Last Season: 2016
+• Driver: Daniel Ricciardo; Points: 256.0; Wins: 1; First Season: 2016; Last Season: 2016
+• Driver: Sebastian Vettel; Points: 212.0; Wins: 0; First Season: 2016; Last Season: 2016
+• Driver: Max Verstappen; Points: 204.0; Wins: 1; First Season: 2016; Last Season: 2016
+Scope: Grand Prix points summed from race results (no sprints). This is NOT the official championship table: dropped-score rules of past seasons are not applied.",True,True,,0,0,0,v1
+18,Who scored the most points in 2016?,allam-2-7b,zero-shot,True,"In the 2016 Formula 1 season, the driver with the most points was Nico Rosberg, accumulating 385 points. His teammate, Lewis Hamilton, came in second with 380 points. These results are based on Grand Prix results only.",True,True,,401.1,700,61,v1
+18,Who scored the most points in 2016?,allam-2-7b,few-shot,True,"In the 2016 season, Max Verstappen achieved the best results among the provided drivers. He scored 204 points, won one race, and had an average finish of 6.25. The other drivers mentioned didn't compete in the 2016 season. The scope of these figures is Grand Prix results only.",False,False,6.25,442.6,2216,77,v1
+18,Who scored the most points in 2016?,qwen/qwen3.8-27b,zero-shot,True,"Nico Rosberg scored the most points in 2016 with 385.0, narrowly edging out Lewis Hamilton, who finished with 380.0 points. These figures are based on Grand Prix results only and do not reflect the official championship standings.",True,True,,500.3,641,59,v1
+18,Who scored the most points in 2016?,qwen/qwen3.8-27b,few-shot,True,"Nico Rosberg scored the most points in 2016 with 385.0, ahead of Lewis Hamilton's 380.0. These figures are Grand Prix points summed from race results (no sprints) and do not reflect the official championship table, as dropped-score rules are not applied.",True,True,,628.6,2036,67,v1
+18,Who scored the most points in 2016?,openai/gpt-oss-120b,zero-shot,True,"Nico Rosberg topped the 2016 season with 385 points (he also notched 9 wins). (These figures reflect Grand Prix points only, without sprint results or dropped‑score adjustments.)",True,True,,829.8,614,83,v1
+18,Who scored the most points in 2016?,openai/gpt-oss-120b,few-shot,True,"Nico Rosberg topped the 2016 season with the most points, scoring 385.0. (Grand Prix points only, no sprint or dropped‑score adjustments.)",True,True,,583.9,1837,67,v1
+19,Which drivers changed teams between 2020 and 2021?,fallback (direct reading),-,True,"From the knowledge graph (Drivers whose primary team changed between two seasons):
+• Driver: Esteban Ocon; From Team: Renault; To Team: Alpine F1 Team
+• Driver: Sergio Pérez; From Team: Racing Point; To Team: Red Bull
+• Driver: Daniel Ricciardo; From Team: Renault; To Team: McLaren
+• Driver: Carlos Sainz; From Team: McLaren; To Team: Ferrari
+• Driver: Lance Stroll; From Team: Racing Point; To Team: Aston Martin
+• Driver: Sebastian Vettel; From Team: Ferrari; To Team: Aston Martin
+Scope: Primary team = the team with most entries that season (tie: lower constructorId), as in Milestone 2 query 5. Only drivers who raced in both seasons. A renamed team counts as a change.",True,True,,0,0,0,v1
+19,Which drivers changed teams between 2020 and 2021?,allam-2-7b,zero-shot,True,"In the 2020 to 2021 season transition, four drivers changed teams. The drivers and their respective teams are as follows:
+
+- Esteban Ocon moved from Renault to Alpine F1 Team.
+- Sergio Pérez switched from McLaren to Ferrari.
+- Lance Stroll transitioned from Racing Point to Aston Martin.
+- Sebastian Vettel left Ferrari for Aston Martin.
+
+These driver changes occurred within the scope of the Formula 1 season transition, considering the primary team involvement in both 2020 and 2021 seasons.",False,True,,425.2,656,135,v1
+19,Which drivers changed teams between 2020 and 2021?,allam-2-7b,few-shot,True,"In the 2021 season, the following drivers changed teams:
+
+- Sebastian Vettel moved from Ferrari to Aston Martin.
+- Carlos Sainz switched from McLaren to Ferrari.
+- Lance Stroll changed from Racing Point to Aston Martin.
+
+These driver changes occurred between the 2021 season and the 2021 season. The scope of these figures is Grand Prix results only.",False,True,,449.2,2172,97,v1
+19,Which drivers changed teams between 2020 and 2021?,qwen/qwen3.8-27b,zero-shot,True,"Based on the data for drivers who raced in both seasons, six drivers changed their primary team between 2020 and 2021: Esteban Ocon moved from Renault to Alpine F1 Team, Sergio Pérez from Racing Point to Red Bull, Daniel Ricciardo from Renault to McLaren, Carlos Sainz from McLaren to Ferrari, Lance Stroll from Racing Point to Aston Martin, and Sebastian Vettel from Ferrari to Aston Martin.",True,True,,504.9,596,92,v1
+19,Which drivers changed teams between 2020 and 2021?,qwen/qwen3.8-27b,few-shot,True,"Between 2020 and 2021, six drivers changed primary teams: Esteban Ocon (Renault to Alpine F1 Team), Sergio Pérez (Racing Point to Red Bull), Daniel Ricciardo (Renault to McLaren), Carlos Sainz (McLaren to Ferrari), Lance Stroll (Racing Point to Aston Martin), and Sebastian Vettel (Ferrari to Aston Martin).",True,True,,694.2,1991,86,v1
+19,Which drivers changed teams between 2020 and 2021?,openai/gpt-oss-120b,zero-shot,True,"Here are the drivers whose primary team changed from the 2020 season to the 2021 season (only drivers who raced in both years, with a change counted even if the team was simply renamed):
+
+- Esteban Ocon moved from Renault to Alpine F1 Team.  
+- Sergio Pérez moved from Racing Point to Red Bull.  
+- Daniel Ricciardo moved from Renault to McLaren.  
+- Carlos Sainz moved from McLaren to Ferrari.  
+- Lance Stroll moved from Racing Point to Aston Martin.  
+- Sebastian Vettel moved from Ferrari to Aston Martin.  
+
+*Scope: Primary team changes between the 2020 and 2021 seasons.*",True,True,,697.5,593,199,v1
+19,Which drivers changed teams between 2020 and 2021?,openai/gpt-oss-120b,few-shot,True,"The drivers who switched their primary teams between 2020 and 2021 were Esteban Ocon (Renault → Alpine F1 Team), Sergio Pérez (Racing Point → Red Bull), Daniel Ricciardo (Renault → McLaren), Carlos Sainz (McLaren → Ferrari), Lance Stroll (Racing Point → Aston Martin) and Sebastian Vettel (Ferrari → Aston Martin). This reflects primary‑team changes only.",True,True,,703.1,1816,119,v1
+20,How many races were there in 2021?,fallback (direct reading),-,True,"From the knowledge graph (Number of races in a season, the first and the last race, and the calendar):
+• Season: 2021; Races: 22; First Race: Bahrain Grand Prix; Last Race: Abu Dhabi Grand Prix; Calendar: ['1. Bahrain Grand Prix', '2. Emilia Romagna Grand Prix', '3. Portuguese Grand Prix', '4. Spanish Grand Prix', '5. Monaco Grand Prix', '6. Azerbaijan Grand Prix', '7. French Grand Prix', '8. Styrian Grand Prix', '9. Austrian Grand Prix', '10. British Grand Prix', '11. Hungarian Grand Prix', '12. Belgian Grand Prix', '13. Dutch Grand Prix', '14. Italian Grand Prix', '15. Russian Grand Prix', '16. Turkish Grand Prix', '17. United States Grand Prix', '18. Mexico City Grand Prix', '19. São Paulo Grand Prix', '20. Qatar Grand Prix', '21. Saudi Arabian Grand Prix', '22. Abu Dhabi Grand Prix']
+Scope: World Championship rounds only.",True,True,,0,0,0,v1
+20,How many races were there in 2021?,allam-2-7b,zero-shot,True,"In the 2021 Formula 1 season, there were 22 races held. The season started with the Bahrain Grand Prix on March 21st and concluded with the Abu Dhabi Grand Prix on November 28th. The scope of these figures includes only the Grand Prix results.",True,False,28,378.3,658,65,v1
+20,How many races were there in 2021?,allam-2-7b,few-shot,True,"In the 2021 Formula 1 season, there were 22 races. Sebastian Vettel competed in all of them. The scope of these results is Grand Prix races only.",True,False,vettel,413.6,2174,44,v1
+20,How many races were there in 2021?,qwen/qwen3.8-27b,zero-shot,True,"The 2021 season featured a total of 22 World Championship races, kicking off with the Bahrain Grand Prix and concluding with the Abu Dhabi Grand Prix.",True,True,,460.8,599,35,v1
+20,How many races were there in 2021?,qwen/qwen3.8-27b,few-shot,True,"There were 22 World Championship races in 2021, starting with the Bahrain Grand Prix and ending with the Abu Dhabi Grand Prix.",True,True,,516.2,1994,31,v1
+20,How many races were there in 2021?,openai/gpt-oss-120b,zero-shot,True,"The 2021 World Championship featured **22** Grand Prix rounds, starting with the Bahrain Grand Prix and finishing with the Abu Dhabi Grand Prix. (Scope: World Championship rounds only.)",True,True,,557.2,589,92,v1
+20,How many races were there in 2021?,openai/gpt-oss-120b,few-shot,True,The 2021 season featured 22 World Championship rounds.,True,True,,488.0,1812,38,v1
+21,Who set the fastest lap at the 2021 Italian Grand Prix?,fallback (direct reading),-,True,"From the knowledge graph (Who set the fastest lap in one race (top 3 by fastest-lap rank)):
+• Season: 2021; Race: Italian Grand Prix; Fastest Lap Rank: 1; Driver: Daniel Ricciardo; Lap Time: 1:24.812; On Lap: 53; Avg Speed kph: 245.894
+• Season: 2021; Race: Italian Grand Prix; Fastest Lap Rank: 2; Driver: Valtteri Bottas; Lap Time: 1:24.827; On Lap: 34; Avg Speed kph: 245.85
+• Season: 2021; Race: Italian Grand Prix; Fastest Lap Rank: 3; Driver: Lando Norris; Lap Time: 1:24.971; On Lap: 53; Avg Speed kph: 245.434
+Scope: Fastest-lap data exists only from 2004.",True,True,,0,0,0,v1
+21,Who set the fastest lap at the 2021 Italian Grand Prix?,allam-2-7b,zero-shot,True,"In the 2021 Italian Grand Prix, Daniel Ricciardo from the Red Bull Racing team set the fastest lap with a time of 1:24.780, achieved on lap 53. This performance secured him the 1st place in the Fastest Laps ranking for that race. 
+
+Scope: Fastest Lap data from the 2021 Italian Grand Prix.",False,False,24.780; red bull,575.2,715,90,v1
+21,Who set the fastest lap at the 2021 Italian Grand Prix?,allam-2-7b,few-shot,True,"In the 2021 Italian Grand Prix, Lando Norris secured the third fastest lap with a time of 1:24.971, completing 53 laps. Sebastian Vettel and Lewis Hamilton were faster, but we don't have data for them in this race. The scope is Grand Prix results only.",False,False,hamilton; vettel,509.0,2231,75,v1
+21,Who set the fastest lap at the 2021 Italian Grand Prix?,qwen/qwen3.8-27b,zero-shot,True,Daniel Ricciardo set the fastest lap at the 2021 Italian Grand Prix with a time of 1:24.812 on lap 53. This data is based on Grand Prix results from 2004 onwards.,True,True,,567.7,642,53,v1
+21,Who set the fastest lap at the 2021 Italian Grand Prix?,qwen/qwen3.8-27b,few-shot,True,Daniel Ricciardo set the fastest lap at the 2021 Italian Grand Prix with a time of 1:24.812 on lap 53.,True,True,,464.2,2037,37,v1
+21,Who set the fastest lap at the 2021 Italian Grand Prix?,openai/gpt-oss-120b,zero-shot,True,"The fastest lap at the 2021 Italian Grand Prix was set by **Daniel Ricciardo**, with a time of **1:24.812** on lap 53 (average speed 245.894 kph).  
+**Scope:** Fastest‑lap data for this Grand Prix (top‑3 ranks).",True,True,,734.3,621,92,v1
+21,Who set the fastest lap at the 2021 Italian Grand Prix?,openai/gpt-oss-120b,few-shot,True,"Daniel Ricciardo set the fastest lap at the 2021 Italian Grand Prix, recording a time of 1:24.812 on lap 53. This is based on fastest‑lap data (available from 2004).",True,True,,454.1,1844,61,v1
+22,How many fastest laps did Hamilton get in 2019?,fallback (direct reading),-,True,"From the knowledge graph (How many fastest laps a driver set (season, range or career)):
+• Driver: Lewis Hamilton; First Season: 2019; Last Season: 2019; Races: 21; Races With Lap Data: 21; Fastest Laps: 6
+Scope: Fastest-lap data exists only from 2004; earlier races are not counted.",True,True,,0,0,0,v1
+22,How many fastest laps did Hamilton get in 2019?,allam-2-7b,zero-shot,True,"In the 2019 season, Lewis Hamilton achieved 6 fastest laps during the races. These results are based on the provided data and do not include information from previous seasons or the driver's entire career.",True,True,,368.0,462,47,v1
+22,How many fastest laps did Hamilton get in 2019?,allam-2-7b,few-shot,True,"In the 2019 season, Lewis Hamilton achieved 6 fastest laps out of 21 races with lap data available. This data only covers Grand Prix races, not including Sprint races.",True,True,,799.9,1978,44,v1
+22,How many fastest laps did Hamilton get in 2019?,qwen/qwen3.8-27b,zero-shot,True,Lewis Hamilton set 6 fastest laps during the 2019 season. This figure is based on data from 21 races where lap timing was available.,True,True,,1329.5,427,34,v1
+22,How many fastest laps did Hamilton get in 2019?,qwen/qwen3.8-27b,few-shot,True,"Lewis Hamilton set 6 fastest laps in 2019, across 21 races that had lap data.",True,True,,1397.6,1822,25,v1
+22,How many fastest laps did Hamilton get in 2019?,openai/gpt-oss-120b,zero-shot,True,Lewis Hamilton recorded **6 fastest laps** during the 2019 season (covering all 21 races with lap‑time data). This figure reflects Grand Prix fastest‑lap data that is available from 2004 onward.,True,True,,1673.4,440,75,v1
+22,How many fastest laps did Hamilton get in 2019?,openai/gpt-oss-120b,few-shot,True,Lewis Hamilton set 6 fastest laps in the 2019 season. This figure comes from fastest‑lap data (which is available only from 2004 onward).,True,True,,572.0,1663,71,v1
+23,What is the fastest race lap recorded at Silverstone?,fallback (direct reading),-,True,"From the knowledge graph (The quickest race laps ever recorded at a circuit):
+• Circuit: Silverstone Circuit; Season: 2004; Race: British Grand Prix; Driver: Michael Schumacher; Lap Time: 1:18.739; Avg Speed kph: 235.049
+• Circuit: Silverstone Circuit; Season: 2004; Race: British Grand Prix; Driver: Rubens Barrichello; Lap Time: 1:19.296; Avg Speed kph: 233.398
+• Circuit: Silverstone Circuit; Season: 2004; Race: British Grand Prix; Driver: Jenson Button; Lap Time: 1:19.488; Avg Speed kph: 232.835
+• Circuit: Silverstone Circuit; Season: 2004; Race: British Grand Prix; Driver: Kimi Räikkönen; Lap Time: 1:19.554; Avg Speed kph: 232.641
+• Circuit: Silverstone Circuit; Season: 2004; Race: British Grand Prix; Driver: Giancarlo Fisichella; Lap Time: 1:19.813; Avg Speed kph: 231.887
+Scope: Race laps only (not qualifying), from 2004. Track layouts changed over the years, so laps from different layouts are not directly comparable.",True,True,,0,0,0,v1
+23,What is the fastest race lap recorded at Silverstone?,allam-2-7b,zero-shot,True,"In the 2004 British Grand Prix, the fastest race lap times at Silverstone were achieved by Michael Schumacher, Kimi Räikkönen, and Giancarlo Fisichella. Their lap times were 1:19.549, 1:19.813, and 1:19.909, respectively. These lap times represent the fastest laps recorded during that race. The scope of these figures is race results from the 2004 British Grand Prix.",False,False,19.549; 19.909,428.2,839,118,v1
+23,What is the fastest race lap recorded at Silverstone?,allam-2-7b,few-shot,True,"In the 2004 British Grand Prix, the fastest lap times were set by Giancarlo Fisichella with a lap time of 1:19.813, and the average speed was 231.887 mph. For the 2004 Brazilian Grand Prix, the fastest lap times were set by Kimi Räikkönen with a lap time of 1:19.554, and the average speed was 232.641 mph. 
+
+
+Scope: Grand Prix results only (no sprint races).",False,True,,505.9,2355,131,v1
+23,What is the fastest race lap recorded at Silverstone?,qwen/qwen3.8-27b,zero-shot,True,"The fastest race lap recorded at Silverstone Circuit is 1:18.739, set by Michael Schumacher during the 2004 British Grand Prix. Please note that these figures cover race laps only from 2004 onwards, and since track layouts have changed over the years, laps from different configurations are not directly comparable.",True,True,,439.4,747,74,v1
+23,What is the fastest race lap recorded at Silverstone?,qwen/qwen3.8-27b,few-shot,True,"The fastest race lap recorded at Silverstone in the data is Michael Schumacher's 1:18.739 from the 2004 British Grand Prix, with an average speed of 235.049 kph.",True,True,,576.2,2142,54,v1
+23,What is the fastest race lap recorded at Silverstone?,openai/gpt-oss-120b,zero-shot,True,"The quickest race lap recorded at Silverstone (from the 2004 British Grand Prix) was set by Michael Schumacher with a time of 1:18.739 (average speed 235.049 kph). (These figures cover race laps only, from 2004.)",True,True,,688.2,697,103,v1
+23,What is the fastest race lap recorded at Silverstone?,openai/gpt-oss-120b,few-shot,True,The quickest race lap recorded at Silverstone in the data is Michael Schumacher’s 1:18.739 (averaging 235.049 kph) during the 2004 British Grand Prix. This figure comes from race laps only.,True,True,,523.7,1920,82,v1
+25,Michael,fallback (direct reading),-,True,"From the knowledge graph (A driver's entries, starts, wins, podiums, points and average finish (season, range or career)):
+• Driver: Michael Schumacher; First Season: 1991; Last Season: 2012; Entries: 308; Starts: 308; Wins: 91; Podiums: 155; Points: 1566.0; Avg Finish: 6.88
+Scope: Grand Prix results only (no sprints). Avg_Finish = average finishing order over starts.",True,True,,0,0,0,v1
+25,Michael,allam-2-7b,zero-shot,True,"Michael Schumacher, the legendary driver, had a remarkable career from 1991 to 2012. In that time, he participated in 308 races, starting all of them. His success story includes 91 victories, which is a testament to his skill and determination. Throughout his career, he achieved 155 podium finishes and earned 1566 points. His average finish position, a key indicator of performance, was 6.88, reflecting his consistent ability to secure good positions on the track. These figures are based on Grand Prix results only.",True,True,,393.9,514,129,v1
+25,Michael,allam-2-7b,few-shot,True,"In the 200 races Michael Schumacher participated in during his career, he achieved 91 wins, 155 podiums, and 1566 points. His average finish was 6.88, reflecting his consistent performance over the years. 
+
+Scope: Grand Prix results only (no sprints). Avg_Finish = average finishing order over starts.",True,False,200,423.4,2030,87,v1
+25,Michael,qwen/qwen3.8-27b,zero-shot,True,"Michael Schumacher recorded 91 wins across his career from 1991 to 2012, based on Grand Prix results only.",True,True,,378.0,475,33,v1
+25,Michael,qwen/qwen3.8-27b,few-shot,True,Michael Schumacher won 91 Grand Prix races over his career from 1991 to 2012.,True,True,,464.1,1870,28,v1
+25,Michael,openai/gpt-oss-120b,zero-shot,True,"Michael Schumacher recorded **91 wins** in his Grand Prix career (entries from 1991 to 2012). This figure covers only Grand Prix results, not sprint races.",True,True,,1101.5,477,66,v1
+25,Michael,openai/gpt-oss-120b,few-shot,True,Michael Schumacher recorded 91 wins in Grand Prix races (scope: Grand Prix results only).,True,True,,892.0,1700,35,v1
+27,Nico,fallback (direct reading),-,True,"From the knowledge graph (A driver's entries, starts, wins, podiums, points and average finish (season, range or career)):
+• Driver: Nico Rosberg; First Season: 2006; Last Season: 2016; Entries: 206; Starts: 206; Wins: 23; Podiums: 57; Points: 1594.5; Avg Finish: 8.25
+Scope: Grand Prix results only (no sprints). Avg_Finish = average finishing order over starts.",True,True,,0,0,0,v1
+27,Nico,allam-2-7b,zero-shot,True,"Based on the provided results, Nico Rosberg had a total of 23 wins during his Formula 1 career. Scope: Grand Prix results only.",True,True,,335.2,511,35,v1
+27,Nico,allam-2-7b,few-shot,True,"In the 2006-2016 period, Nico Rosberg achieved 23 wins, 57 podiums, and 1594.5 points. His average finish was 8.25. However, the results do not provide information about Nico Rosberg's performance in the 2013 Brazilian Grand Prix.",True,False,2013,428.0,2027,80,v1
+27,Nico,qwen/qwen3.8-27b,zero-shot,True,"Nico Rosberg recorded 23 wins across his 206 Grand Prix entries from 2006 to 2016. These figures cover Grand Prix results only, excluding sprint races.",True,True,,532.5,473,44,v1
+27,Nico,qwen/qwen3.8-27b,few-shot,True,"Nico Rosberg won 23 races over his 2006–2016 career, with 57 podiums and 1594.5 points from 206 starts. These figures cover Grand Prix results only.",True,True,,522.2,1868,54,v1
+27,Nico,openai/gpt-oss-120b,zero-shot,True,Nico Rosberg recorded **23 wins** in his Grand Prix career (entries from 2006 to 2016). This figure covers Grand Prix results only (no sprint races).,True,True,,904.0,482,72,v1
+27,Nico,openai/gpt-oss-120b,few-shot,True,Nico Rosberg recorded **23 wins** over his career. These figures cover Grand Prix results only (no sprints).,True,True,,600.1,1705,48,v1
+35,How many wins did Alonso get in 2006?,fallback (direct reading),-,True,"From the knowledge graph (A driver's entries, starts, wins, podiums, points and average finish (season, range or career)):
+• Driver: Fernando Alonso; First Season: 2006; Last Season: 2006; Entries: 18; Starts: 18; Wins: 7; Podiums: 14; Points: 134.0; Avg Finish: 3.56
+Scope: Grand Prix results only (no sprints). Avg_Finish = average finishing order over starts.",True,True,,0,0,0,v1
+35,How many wins did Alonso get in 2006?,allam-2-7b,zero-shot,True,"In the 2006 season, Fernando Alonso achieved a total of 7 wins during the Grand Prix races. According to the provided results, his average finish for that season was 3.56, indicating his consistent performance throughout the races. The scope of these figures is limited to the number of wins, average finish, and other related data from Formula 1 Grand Prix races only.",True,True,,529.1,504,84,v1
+35,How many wins did Alonso get in 2006?,allam-2-7b,few-shot,True,"In the 2006 season, Fernando Alonso achieved 7 wins, 14 podiums, and scored 134 points. His average finish was 3.56, reflecting his consistent performance throughout the season. 
+
+The scope of these figures is Grand Prix results only, as requested.",True,True,,427.4,2020,70,v1
+35,How many wins did Alonso get in 2006?,qwen/qwen3.8-27b,zero-shot,True,Fernando Alonso secured 7 wins during the 2006 season. These figures are based on Grand Prix results only.,True,True,,528.1,461,27,v1
+35,How many wins did Alonso get in 2006?,qwen/qwen3.8-27b,few-shot,True,"Fernando Alonso won 7 races in 2006, out of 18 starts.",True,True,,534.9,1856,22,v1
+35,How many wins did Alonso get in 2006?,openai/gpt-oss-120b,zero-shot,True,"Fernando Alonso recorded **7 wins** in the 2006 season (Grand Prix results only, no sprints).",True,True,,697.8,467,73,v1
+35,How many wins did Alonso get in 2006?,openai/gpt-oss-120b,few-shot,True,Fernando Alonso recorded 7 wins in the 2006 season. (Grand Prix results only.),True,True,,372.5,1690,40,v1
+37,And in 2005?,fallback (direct reading),-,True,"From the knowledge graph (A driver's entries, starts, wins, podiums, points and average finish (season, range or career)):
+• Driver: Fernando Alonso; First Season: 2005; Last Season: 2005; Entries: 19; Starts: 18; Wins: 7; Podiums: 15; Points: 133.0; Avg Finish: 3.22
+Scope: Grand Prix results only (no sprints). Avg_Finish = average finishing order over starts.",True,True,,0,0,0,v1
+37,And in 2005?,allam-2-7b,zero-shot,True,"In the 2005 season, Fernando Alonso had a remarkable performance. He made 19 appearances, started 18 races, and secured 7 victories. Alonso also achieved 15 podium finishes and accumulated 133 points. His average finish position was 3.22, reflecting his strong overall performance during that season. 
+
+Scope: Grand Prix results only (no sprints)",True,True,,506.7,533,94,v1
+37,And in 2005?,allam-2-7b,few-shot,True,"In the 2005 season, Fernando Alonso had 18 starts, 7 wins, 15 podiums, and 133 points. His average finish was 3.22, reflecting his performance over those 18 races. The scope of these figures is Grand Prix results only.",True,True,,482.3,2049,70,v1
+37,And in 2005?,qwen/qwen3.8-27b,zero-shot,True,"In 2005, Fernando Alonso secured 7 wins across 18 starts, based on Grand Prix results only.",True,True,,468.2,488,27,v1
+37,And in 2005?,qwen/qwen3.8-27b,few-shot,True,"In 2005, Fernando Alonso won 7 of his 18 starts, finishing on the podium 15 times and scoring 133 points.",True,True,,723.2,1883,36,v1
+37,And in 2005?,openai/gpt-oss-120b,zero-shot,True,Fernando Alonso recorded **7 wins** in the 2005 season (Grand Prix results only).,True,True,,1233.1,491,58,v1
+37,And in 2005?,openai/gpt-oss-120b,few-shot,True,Fernando Alonso recorded 7 wins in the 2005 season (Grand Prix results only).,True,True,,419.2,1714,65,v1
+38,How many points did he score in 2007?,fallback (direct reading),-,True,"From the knowledge graph (A driver's entries, starts, wins, podiums, points and average finish (season, range or career)):
+• Driver: Fernando Alonso; First Season: 2007; Last Season: 2007; Entries: 17; Starts: 17; Wins: 4; Podiums: 12; Points: 109.0; Avg Finish: 4.0
+Scope: Grand Prix results only (no sprints). Avg_Finish = average finishing order over starts.",True,True,,0,0,0,v1
+38,How many points did he score in 2007?,allam-2-7b,zero-shot,True,"Based on the provided results, Fernando Alonso scored 109 points in the 2007 season. His average finish for that season was 4.0. These figures are based on Grand Prix results only.",True,True,,349.0,501,49,v1
+38,How many points did he score in 2007?,allam-2-7b,few-shot,True,"In the 2007 season, Fernando Alonso achieved 4 wins, 12 podiums, and scored 109 points. His average finish was 4.0, reflecting his consistent performance throughout the season. 
+
+Scope: Grand Prix results only (no sprints).",True,True,,418.6,2017,67,v1
+38,How many points did he score in 2007?,qwen/qwen3.8-27b,zero-shot,True,Fernando Alonso scored 109.0 points in the 2007 season. These figures are based on Grand Prix results only.,True,True,,343.8,460,31,v1
+38,How many points did he score in 2007?,qwen/qwen3.8-27b,few-shot,True,"Fernando Alonso scored 109.0 points in 2007, based on Grand Prix results only.",True,True,,442.8,1855,26,v1
+38,How many points did he score in 2007?,openai/gpt-oss-120b,zero-shot,True,Fernando Alonso scored **109.0 points** in the 2007 season (Grand Prix results only).,True,True,,691.0,467,59,v1
+38,How many points did he score in 2007?,openai/gpt-oss-120b,few-shot,True,Fernando Alonso scored 109.0 points in the 2007 season. (Grand Prix results only.),True,True,,369.8,1690,47,v1
+39,Compare Hamilton and Russell in 2023,fallback (direct reading),-,True,"From the knowledge graph (Two drivers in the races both entered: who finished ahead, points (optionally as teammates)):
+• Driver 1: Lewis Hamilton; Driver 2: George Russell; First Season: 2023; Last Season: 2023; Shared Races: 22; Races As Teammates: 22; Driver 1 Ahead: 15; Driver 2 Ahead: 7; Driver 1 Points: 217.0; Driver 2 Points: 157.0
+Scope: Only races both drivers entered. 'Ahead' compares finishing order (positionOrder). Points are from those shared races only.",True,True,,0,0,0,v1
+39,Compare Hamilton and Russell in 2023,allam-2-7b,zero-shot,True,"In the given scope of Grand Prix results from 2023, Lewis Hamilton and George Russell competed in 22 races together that year. Based on the results, Lewis Hamilton was ahead of George Russell in 15 races, while George Russell was ahead in 7 races. In terms of points, Lewis Hamilton scored 217 points, while George Russell secured 157 points.",True,True,,522.7,557,85,v1
+39,Compare Hamilton and Russell in 2023,allam-2-7b,few-shot,True,"In 2023, Lewis Hamilton and George Russell raced together in 22 Grand Prix events. Out of those races, Lewis Hamilton finished ahead of George Russell 15 times, while George Russell was ahead 7 times. Hamilton scored 217 points, and Russell scored 157 points. These results are from the 2023 season only.",True,True,,484.1,2073,81,v1
+39,Compare Hamilton and Russell in 2023,qwen/qwen3.8-27b,zero-shot,True,"In the 22 races they shared as Mercedes teammates in 2023, Lewis Hamilton finished ahead of George Russell 15 times, while Russell finished ahead 7 times. Over those same shared races, Hamilton scored 217.0 points compared to Russell's 157.0 points.",True,False,mercedes,579.7,510,66,v1
+39,Compare Hamilton and Russell in 2023,qwen/qwen3.8-27b,few-shot,True,"In the 22 races Lewis Hamilton and George Russell shared as teammates in 2023, Hamilton finished ahead 15 times to Russell's 7. Over those same shared races, Hamilton scored 217.0 points versus Russell's 157.0.",True,True,,752.1,1905,60,v1
+39,Compare Hamilton and Russell in 2023,openai/gpt-oss-120b,zero-shot,True,"In the 2023 season, the two drivers entered the same 22 Grand Prix events (they were teammates for all of them). Lewis Hamilton finished ahead of George Russell in 15 races versus 7 for Russell, earning 217 points compared with Russell’s 157 points.",True,True,,680.0,514,144,v1
+39,Compare Hamilton and Russell in 2023,openai/gpt-oss-120b,few-shot,True,"In the 2023 season, Lewis Hamilton finished ahead of George Russell in 15 of the 22 races they both entered, while Russell was ahead in the other 7. Over those shared events Hamilton scored 217.0 points compared with Russell’s 157.0 points. (Figures are for races both drivers entered.)",True,True,,455.9,1737,81,v1
+40,Which country hosts the Circuit Gilles Villeneuve?,fallback (direct reading),-,True,"From the knowledge graph (Where a circuit is, how many Grands Prix it hosted, first and last year):
+• Circuit: Circuit Gilles Villeneuve; Location: Montreal; Country: Canada; Races Held: 43; First Race: 1978; Last Race: 2024; Grand Prix Names: ['Canadian Grand Prix']
+Scope: World Championship rounds 1950-2024.",True,True,,0,0,0,v1
+40,Which country hosts the Circuit Gilles Villeneuve?,allam-2-7b,zero-shot,True,"The Circuit Gilles Villeneuve is located in Montreal, Canada. This iconic race circuit has hosted the Canadian Grand Prix within the scope of the World Championship rounds from 1978 to 2024. In total, it has seen 43 Grand Prix races take place.",True,True,,603.9,474,64,v1
+40,Which country hosts the Circuit Gilles Villeneuve?,allam-2-7b,few-shot,True,"The Circuit Gilles Villeneuve, also known as the Canadian Grand Prix, took place at the Montreal track in Canada. Over the years, it hosted 43 Grand Prix races. The first race was in 1978, and the last race took place in 2024. The track is named after the legendary Canadian driver Gilles Villeneuve.",True,True,,424.2,1990,81,v1
+40,Which country hosts the Circuit Gilles Villeneuve?,qwen/qwen3.8-27b,zero-shot,True,"The Circuit Gilles Villeneuve is located in Montreal, Canada. According to our World Championship data from 1950 to 2024, it has hosted 43 races, specifically the Canadian Grand Prix, with its first event in 1978 and its most recent in 2024.",True,True,,684.7,429,67,v1
+40,Which country hosts the Circuit Gilles Villeneuve?,qwen/qwen3.8-27b,few-shot,True,"The Circuit Gilles Villeneuve is located in Montreal, Canada.",True,True,,1363.2,1824,13,v1
+40,Which country hosts the Circuit Gilles Villeneuve?,openai/gpt-oss-120b,zero-shot,True,The Circuit Gilles Villeneuve is hosted in **Canada** (Montreal). This information covers World Championship rounds from 1950 to 2024.,True,True,,889.2,444,72,v1
+40,Which country hosts the Circuit Gilles Villeneuve?,openai/gpt-oss-120b,few-shot,True,"The Circuit Gilles Villeneuve is located in Montreal, Canada. (World Championship rounds 1950‑2024)",True,True,,445.4,1667,44,v1

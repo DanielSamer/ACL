@@ -33,6 +33,11 @@ Rules:
 4. If the results do not contain what the question asks, say so clearly instead of guessing.
 5. Briefly state the scope of the figures (use the 'Scope' line), e.g. Grand Prix results only.
 6. Answer in 1 to 3 sentences, conversational but precise. Do not mention tables, rows, Cypher or JSON."""
+# Before-and-after experiment (PDF Section 6), kept as evidence in eval/results/*_v2.csv:
+# v2 added a rule 7 ("worked examples only show the answer style; every name, team, year and
+# number must appear in THIS question's Results block") to stop the 7B model copying names from
+# the examples. It made things worse (ALLaM few-shot faithfulness 0.733 -> 0.633; the model began
+# talking about the examples, e.g. "no data about Vettel in 2013"), so the deployed prompt is v1.
 
 FEW_SHOT = [
     {

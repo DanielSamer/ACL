@@ -11,7 +11,8 @@
   Milestone 1 CSVs with shift(1) (only earlier races), leakage-tested in the notebook. Standings
   live there, not in the graph. The graph schema is not changed.
 * SHAP is computed live for the scored row with the Milestone 1 setup: permutation explainer,
-  the same 100 training rows as background, seed 42, max_evals = 10 * n_features + 1.
+  the same 100 training rows as background, seed 42, max_evals = 4 * n_features + 1
+  (exactly the Milestone 1 notebook's SHAP cell).
 """
 import json
 import math
@@ -374,7 +375,7 @@ def explain_shap(X: pd.DataFrame) -> dict:
     """Live local SHAP for the scored row (Milestone 1 setup). Contributions are in probability
     units: base + sum(contributions) = predicted probability."""
     feats = features()
-    sv = _explainer()(X[feats], max_evals=10 * len(feats) + 1)
+    sv = _explainer()(X[feats], max_evals=4 * len(feats) + 1)     # as in Milestone 1 (cell X2)
     contrib = pd.Series(sv.values[0], index=feats)
     base = float(np.ravel(sv.base_values)[0])
     p = float(bundle()["model"].predict_proba(X)[0, 1])
