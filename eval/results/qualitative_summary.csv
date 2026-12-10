@@ -1,0 +1,4 @@
+model,n,rater1_mean,rater2_mean,exact_agreement,within_1,causal_rater1,causal_rater2
+allam-2-7b,40,3.6,3.18,0.35,0.825,19,22
+qwen/qwen3.8-27b,40,4.6,4.25,0.375,0.8,4,12
+openai/gpt-oss-120b,40,4.4,4.18,0.5,0.9,5,6

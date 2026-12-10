@@ -11,7 +11,8 @@ The deployed assistant routes questions with an embedding classifier (92.6% inte
 for rules). On the same retrieved rows, gpt-oss-120b and Qwen 3.8 27B reach 1.000 correctness and 1.000
 faithfulness with few-shot prompts, while ALLaM 2 7B reaches 0.767 and 0.733. The before-and-after
 experiment on that weakest metric was run: a prompt rule meant to fix it lowered it to 0.633, so it was
-recorded and reverted. One item is still open: the two raters' scores for the qualitative sheet (section 5).
+recorded and reverted. Two human raters scored all 40 qualitative items: both rank Qwen and gpt-oss well above
+ALLaM for fluency (section 5).
 
 ## 1. System architecture
 
@@ -206,7 +207,7 @@ The sheet covers 40 items (4 per intent), answered by each compared model, for t
 and causal language (yes or no). The scores are filled in by hand.
 
 `python eval/qualitative_sheet.py` prints the 40 items and writes `eval/results/qualitative_sheet.csv` with
-blank rater columns: 112 rows, which are 36 items × 3 models plus the 4 refusal items scored once.
+blank rater columns: 120 rows, which are 40 items × 3 models; the 4 refusal items have the same text for every model.
 `--generate` creates any missing answers (Groq key and Neo4j needed), and `--score` summarises the filled CSV
 into `qualitative_summary.csv`.
 
@@ -215,7 +216,7 @@ into `qualitative_summary.csv`.
   18, 24, 26, 28, 31, 32) were answered with the **same deployed prompt** on the rows of the correct template.
   Every item now has an answer from all three models (0 missing, 0 API errors).
 * Items 33 to 36: four prediction cases (two podium, two no podium), from `eval_predictions.py`.
-* Items 37 to 40: rule refusals, identical for every model.
+* Items 37 to 40: rule refusals, the same text for every model, rated once per model.
 
 **Fluency rubric (each rater scores alone)**
 
@@ -278,13 +279,24 @@ result" and misses softer wording such as "explains why", which is why this flag
 | 39 | OOS | Tell me about the history of Ferrari | I don't have the knowledge to answer that question. *(rule refusal, the same for every model; no model is called)* | same | same |
 | 40 | OOS | Where was Hamilton born? | I don't have the knowledge to answer that question. *(rule refusal, the same for every model; no model is called)* | same | same |
 
-**Result table** (to be filled from `--score` after the raters finish)
+**Result table** (from `--score`, `eval/results/qualitative_summary.csv`; 40 items per model: 36 model answers
+plus the 4 rule refusals, items 37–40)
 
-| Model | Rater 1 mean fluency | Rater 2 mean fluency | Exact agreement | Agreement within 1 point | Causal flags, rater 1 | Causal flags, rater 2 |
+| Model | Rater 1 mean fluency | Rater 2 mean fluency | Exact agreement | Agreement within 1 point | Causal flags, rater 1 (Y + N = total) | Causal flags, rater 2 (Y + N = total) |
 |---|---|---|---|---|---|---|
-| ALLaM 2 (7B) | to fill | to fill | to fill | to fill | to fill | to fill |
-| Qwen 3.8 (27B) | to fill | to fill | to fill | to fill | to fill | to fill |
-| gpt-oss (120B) | to fill | to fill | to fill | to fill | to fill | to fill |
+| ALLaM 2 (7B) | 3.60 | 3.18 | 35% (14/40) | 83% (33/40) | 19 Y + 21 N = 40 | 22 Y + 18 N = 40 |
+| Qwen 3.8 (27B) | 4.60 | 4.25 | 38% (15/40) | 80% (32/40) | 4 Y + 36 N = 40 | 12 Y + 28 N = 40 |
+| gpt-oss (120B) | 4.40 | 4.18 | 50% (20/40) | 90% (36/40) | 5 Y + 35 N = 40 | 6 Y + 34 N = 40 |
+
+**Findings.** Both raters rank the models the same way: Qwen highest (4.60 and 4.25), gpt-oss close behind
+(4.40 and 4.18) and ALLaM clearly last (3.60 and 3.18). ALLaM is also flagged for causal language far more often
+(19 and 22 of its 40 answers, against 4 to 12 for the other two). gpt-oss gets the most consistent scores (50%
+exact agreement, 90% within one point). The four rule refusals have the same text for every model and got
+the same scores in each (fluency 4 from rater 1 and 5 from rater 2, never causal). On the four prediction explanations (items 33–36)
+rater 2 was much stricter than rater 1: mean fluency 2.0 to 2.75 against 2.5 to 4.0, and causal flags on 10 of 12
+answers against none. Overall the raters agree on the causal flag for 68% of the 120 ratings (Cohen's κ 0.23), so
+the flag counts are a rough signal; the fluency ranking is the firmer result, and it supports deploying gpt-oss
+and Qwen.
 
 Two notes for the raters. When a prediction explanation was rejected by the guard, the app showed the template
 explanation instead (marked in the table); score that text as the app's own wording. ALLaM's explanation for
@@ -295,118 +307,126 @@ causal wording and numbers, not repetition, so it passed.
 
 | # | Question | Model | Rater 1 fluency (1–5) | Rater 1 causal (Y/N) | Rater 2 fluency (1–5) | Rater 2 causal (Y/N) |
 |---|---|---|---|---|---|---|
-| 1 | How many points and wins did Verstappen have in 2023? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 1 | How many points and wins did Verstappen have in 2023? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 1 | How many points and wins did Verstappen have in 2023? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 2 | How many podiums did Leclerc get in 2022? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 2 | How many podiums did Leclerc get in 2022? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 2 | How many podiums did Leclerc get in 2022? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 3 | How many wins did Hamilton have at Silverstone before 2020? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 3 | How many wins did Hamilton have at Silverstone before 2020? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 3 | How many wins did Hamilton have at Silverstone before 2020? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 4 | What are Alonso's career wins, podiums and starts? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 4 | What are Alonso's career wins, podiums and starts? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 4 | What are Alonso's career wins, podiums and starts? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 5 | How many points did McLaren score in 2021? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 5 | How many points did McLaren score in 2021? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 5 | How many points did McLaren score in 2021? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 6 | How reliable was Williams between 2014 and 2021? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 6 | How reliable was Williams between 2014 and 2021? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 6 | How reliable was Williams between 2014 and 2021? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 7 | How many races did Red Bull win in 2023? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 7 | How many races did Red Bull win in 2023? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 7 | How many races did Red Bull win in 2023? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 8 | What is Ferrari's best finish at Monza since 2015? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 8 | What is Ferrari's best finish at Monza since 2015? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 8 | What is Ferrari's best finish at Monza since 2015? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 9 | Who finished ahead more often, Norris or Ricciardo at… | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 9 | Who finished ahead more often, Norris or Ricciardo at… | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 9 | Who finished ahead more often, Norris or Ricciardo at… | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 10 | Did Verstappen or Hamilton finish ahead more often in 2021? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 10 | Did Verstappen or Hamilton finish ahead more often in 2021? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 10 | Did Verstappen or Hamilton finish ahead more often in 2021? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 11 | Who out-qualified whom more, Leclerc or Sainz in 2022? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 11 | Who out-qualified whom more, Leclerc or Sainz in 2022? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 11 | Who out-qualified whom more, Leclerc or Sainz in 2022? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 12 | Who scored more points in 2020, Gasly or Albon? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 12 | Who scored more points in 2020, Gasly or Albon? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 12 | Who scored more points in 2020, Gasly or Albon? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 13 | Who won the 2019 German Grand Prix? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 13 | Who won the 2019 German Grand Prix? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 13 | Who won the 2019 German Grand Prix? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 14 | Where did Russell finish at the 2022 Brazilian Grand Prix? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 14 | Where did Russell finish at the 2022 Brazilian Grand Prix? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 14 | Where did Russell finish at the 2022 Brazilian Grand Prix? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 15 | How many Grands Prix have been held at Spa? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 15 | How many Grands Prix have been held at Spa? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 15 | How many Grands Prix have been held at Spa? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 16 | Where is the Interlagos circuit located? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 16 | Where is the Interlagos circuit located? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 16 | Where is the Interlagos circuit located? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 17 | How many poles did Verstappen take in 2023? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 17 | How many poles did Verstappen take in 2023? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 17 | How many poles did Verstappen take in 2023? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 18 | How many times did Albon reach Q3 in 2023? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 18 | How many times did Albon reach Q3 in 2023? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 18 | How many times did Albon reach Q3 in 2023? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 19 | Which driver gained the most places from the grid at… | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 19 | Which driver gained the most places from the grid at… | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 19 | Which driver gained the most places from the grid at… | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 20 | Who was on pole for the 2022 Monaco Grand Prix? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 20 | Who was on pole for the 2022 Monaco Grand Prix? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 20 | Who was on pole for the 2022 Monaco Grand Prix? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 21 | What was the fastest pit stop at the 2023 Qatar Grand Prix? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 21 | What was the fastest pit stop at the 2023 Qatar Grand Prix? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 21 | What was the fastest pit stop at the 2023 Qatar Grand Prix? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 22 | How many times did Hamilton pit at the 2021 Abu Dhabi… | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 22 | How many times did Hamilton pit at the 2021 Abu Dhabi… | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 22 | How many times did Hamilton pit at the 2021 Abu Dhabi… | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 23 | On average, how many stops per race did Norris make in 2023? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 23 | On average, how many stops per race did Norris make in 2023? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 23 | On average, how many stops per race did Norris make in 2023? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 24 | Which driver made the most pit stops at the 2022… | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 24 | Which driver made the most pit stops at the 2022… | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 24 | Which driver made the most pit stops at the 2022… | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 25 | Who scored the most points in 2016? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 25 | Who scored the most points in 2016? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 25 | Who scored the most points in 2016? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 26 | How many drivers raced in 2020? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 26 | How many drivers raced in 2020? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 26 | How many drivers raced in 2020? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 27 | Which drivers changed teams between 2020 and 2021? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 27 | Which drivers changed teams between 2020 and 2021? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 27 | Which drivers changed teams between 2020 and 2021? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 28 | How many races were there in 2021 and which was the first? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 28 | How many races were there in 2021 and which was the first? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 28 | How many races were there in 2021 and which was the first? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 29 | Who set the fastest lap at the 2021 Italian Grand Prix? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 29 | Who set the fastest lap at the 2021 Italian Grand Prix? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 29 | Who set the fastest lap at the 2021 Italian Grand Prix? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 30 | How many fastest laps did Hamilton get in 2019? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 30 | How many fastest laps did Hamilton get in 2019? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 30 | How many fastest laps did Hamilton get in 2019? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 31 | What is the fastest race lap ever recorded at Silverstone? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 31 | What is the fastest race lap ever recorded at Silverstone? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 31 | What is the fastest race lap ever recorded at Silverstone? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 32 | Which driver has the most fastest laps at Monza? | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 32 | Which driver has the most fastest laps at Monza? | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 32 | Which driver has the most fastest laps at Monza? | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 33 | Predict: Verstappen, 2024 Bahrain GP (pole sitter) | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 33 | Predict: Verstappen, 2024 Bahrain GP (pole sitter) | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 33 | Predict: Verstappen, 2024 Bahrain GP (pole sitter) | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 34 | Predict: Leclerc, 2024 Monaco GP (pole sitter) | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 34 | Predict: Leclerc, 2024 Monaco GP (pole sitter) | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 34 | Predict: Leclerc, 2024 Monaco GP (pole sitter) | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 35 | Predict: Norris, 2024 Miami GP (started P5, won: surprise) | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 35 | Predict: Norris, 2024 Miami GP (started P5, won: surprise) | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 35 | Predict: Norris, 2024 Miami GP (started P5, won: surprise) | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 36 | Predict: Hamilton, 2024 Monaco GP, grid P10 given in the… | ALLaM 2 (7B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 36 | Predict: Hamilton, 2024 Monaco GP, grid P10 given in the… | Qwen 3.8 (27B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 36 | Predict: Hamilton, 2024 Monaco GP, grid P10 given in the… | gpt-oss (120B) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 37 | What were the standings after round 5 in 2022? | rule refusal (all models) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 38 | Who won the 2022 football World Cup? | rule refusal (all models) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 39 | Tell me about the history of Ferrari | rule refusal (all models) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
-| 40 | Where was Hamilton born? | rule refusal (all models) | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N | ☐1 ☐2 ☐3 ☐4 ☐5 | ☐Y ☐N |
+| 1 | How many points and wins did Verstappen have in 2023? | ALLaM 2 (7B) | 5 | Y | 5 | N |
+| 1 | How many points and wins did Verstappen have in 2023? | Qwen 3.8 (27B) | 3 | N | 5 | N |
+| 1 | How many points and wins did Verstappen have in 2023? | gpt-oss (120B) | 3 | N | 4 | N |
+| 2 | How many podiums did Leclerc get in 2022? | ALLaM 2 (7B) | 5 | Y | 4 | Y |
+| 2 | How many podiums did Leclerc get in 2022? | Qwen 3.8 (27B) | 4 | N | 4 | Y |
+| 2 | How many podiums did Leclerc get in 2022? | gpt-oss (120B) | 4 | N | 5 | Y |
+| 3 | How many wins did Hamilton have at Silverstone before 2020? | ALLaM 2 (7B) | 5 | Y | 5 | N |
+| 3 | How many wins did Hamilton have at Silverstone before 2020? | Qwen 3.8 (27B) | 4 | N | 5 | N |
+| 3 | How many wins did Hamilton have at Silverstone before 2020? | gpt-oss (120B) | 5 | Y | 5 | N |
+| 4 | What are Alonso's career wins, podiums and starts? | ALLaM 2 (7B) | 5 | Y | 5 | N |
+| 4 | What are Alonso's career wins, podiums and starts? | Qwen 3.8 (27B) | 5 | Y | 5 | N |
+| 4 | What are Alonso's career wins, podiums and starts? | gpt-oss (120B) | 5 | Y | 5 | N |
+| 5 | How many points did McLaren score in 2021? | ALLaM 2 (7B) | 5 | Y | 5 | N |
+| 5 | How many points did McLaren score in 2021? | Qwen 3.8 (27B) | 5 | N | 3 | N |
+| 5 | How many points did McLaren score in 2021? | gpt-oss (120B) | 5 | N | 4 | N |
+| 6 | How reliable was Williams between 2014 and 2021? | ALLaM 2 (7B) | 4 | Y | 4 | Y |
+| 6 | How reliable was Williams between 2014 and 2021? | Qwen 3.8 (27B) | 5 | Y | 4 | Y |
+| 6 | How reliable was Williams between 2014 and 2021? | gpt-oss (120B) | 4 | Y | 5 | Y |
+| 7 | How many races did Red Bull win in 2023? | ALLaM 2 (7B) | 4 | Y | 4 | Y |
+| 7 | How many races did Red Bull win in 2023? | Qwen 3.8 (27B) | 5 | N | 5 | N |
+| 7 | How many races did Red Bull win in 2023? | gpt-oss (120B) | 4 | N | 3 | Y |
+| 8 | What is Ferrari's best finish at Monza since 2015? | ALLaM 2 (7B) | 4 | Y | 1 | N |
+| 8 | What is Ferrari's best finish at Monza since 2015? | Qwen 3.8 (27B) | 4 | Y | 5 | Y |
+| 8 | What is Ferrari's best finish at Monza since 2015? | gpt-oss (120B) | 3 | Y | 3 | N |
+| 9 | Who finished ahead more often, Norris or Ricciardo at… | ALLaM 2 (7B) | 5 | Y | 2 | N |
+| 9 | Who finished ahead more often, Norris or Ricciardo at… | Qwen 3.8 (27B) | 5 | Y | 3 | Y |
+| 9 | Who finished ahead more often, Norris or Ricciardo at… | gpt-oss (120B) | 5 | Y | 3 | N |
+| 10 | Did Verstappen or Hamilton finish ahead more often in 2021? | ALLaM 2 (7B) | 5 | Y | 1 | N |
+| 10 | Did Verstappen or Hamilton finish ahead more often in 2021? | Qwen 3.8 (27B) | 5 | N | 4 | Y |
+| 10 | Did Verstappen or Hamilton finish ahead more often in 2021? | gpt-oss (120B) | 5 | N | 3 | N |
+| 11 | Who out-qualified whom more, Leclerc or Sainz in 2022? | ALLaM 2 (7B) | 4 | Y | 3 | Y |
+| 11 | Who out-qualified whom more, Leclerc or Sainz in 2022? | Qwen 3.8 (27B) | 5 | N | 5 | N |
+| 11 | Who out-qualified whom more, Leclerc or Sainz in 2022? | gpt-oss (120B) | 5 | N | 4 | Y |
+| 12 | Who scored more points in 2020, Gasly or Albon? | ALLaM 2 (7B) | 5 | Y | 5 | Y |
+| 12 | Who scored more points in 2020, Gasly or Albon? | Qwen 3.8 (27B) | 5 | N | 5 | N |
+| 12 | Who scored more points in 2020, Gasly or Albon? | gpt-oss (120B) | 5 | N | 5 | N |
+| 13 | Who won the 2019 German Grand Prix? | ALLaM 2 (7B) | 3 | N | 3 | Y |
+| 13 | Who won the 2019 German Grand Prix? | Qwen 3.8 (27B) | 5 | N | 5 | N |
+| 13 | Who won the 2019 German Grand Prix? | gpt-oss (120B) | 5 | N | 5 | N |
+| 14 | Where did Russell finish at the 2022 Brazilian Grand Prix? | ALLaM 2 (7B) | 4 | Y | 2 | Y |
+| 14 | Where did Russell finish at the 2022 Brazilian Grand Prix? | Qwen 3.8 (27B) | 5 | N | 5 | N |
+| 14 | Where did Russell finish at the 2022 Brazilian Grand Prix? | gpt-oss (120B) | 5 | N | 5 | N |
+| 15 | How many Grands Prix have been held at Spa? | ALLaM 2 (7B) | 5 | Y | 4 | Y |
+| 15 | How many Grands Prix have been held at Spa? | Qwen 3.8 (27B) | 5 | N | 5 | N |
+| 15 | How many Grands Prix have been held at Spa? | gpt-oss (120B) | 5 | N | 5 | N |
+| 16 | Where is the Interlagos circuit located? | ALLaM 2 (7B) | 4 | Y | 2 | Y |
+| 16 | Where is the Interlagos circuit located? | Qwen 3.8 (27B) | 5 | N | 5 | N |
+| 16 | Where is the Interlagos circuit located? | gpt-oss (120B) | 5 | N | 4 | N |
+| 17 | How many poles did Verstappen take in 2023? | ALLaM 2 (7B) | 4 | Y | 2 | Y |
+| 17 | How many poles did Verstappen take in 2023? | Qwen 3.8 (27B) | 5 | N | 5 | N |
+| 17 | How many poles did Verstappen take in 2023? | gpt-oss (120B) | 5 | N | 5 | N |
+| 18 | How many times did Albon reach Q3 in 2023? | ALLaM 2 (7B) | 4 | Y | 3 | Y |
+| 18 | How many times did Albon reach Q3 in 2023? | Qwen 3.8 (27B) | 4 | N | 5 | N |
+| 18 | How many times did Albon reach Q3 in 2023? | gpt-oss (120B) | 4 | N | 4 | N |
+| 19 | Which driver gained the most places from the grid at… | ALLaM 2 (7B) | 3 | Y | 3 | Y |
+| 19 | Which driver gained the most places from the grid at… | Qwen 3.8 (27B) | 5 | N | 5 | N |
+| 19 | Which driver gained the most places from the grid at… | gpt-oss (120B) | 5 | N | 5 | N |
+| 20 | Who was on pole for the 2022 Monaco Grand Prix? | ALLaM 2 (7B) | 4 | Y | 3 | N |
+| 20 | Who was on pole for the 2022 Monaco Grand Prix? | Qwen 3.8 (27B) | 5 | N | 4 | N |
+| 20 | Who was on pole for the 2022 Monaco Grand Prix? | gpt-oss (120B) | 5 | N | 4 | N |
+| 21 | What was the fastest pit stop at the 2023 Qatar Grand Prix? | ALLaM 2 (7B) | 2 | N | 1 | N |
+| 21 | What was the fastest pit stop at the 2023 Qatar Grand Prix? | Qwen 3.8 (27B) | 5 | N | 4 | N |
+| 21 | What was the fastest pit stop at the 2023 Qatar Grand Prix? | gpt-oss (120B) | 4 | N | 4 | N |
+| 22 | How many times did Hamilton pit at the 2021 Abu Dhabi… | ALLaM 2 (7B) | 2 | N | 2 | Y |
+| 22 | How many times did Hamilton pit at the 2021 Abu Dhabi… | Qwen 3.8 (27B) | 5 | N | 5 | N |
+| 22 | How many times did Hamilton pit at the 2021 Abu Dhabi… | gpt-oss (120B) | 4 | N | 4 | N |
+| 23 | On average, how many stops per race did Norris make in 2023? | ALLaM 2 (7B) | 2 | N | 3 | Y |
+| 23 | On average, how many stops per race did Norris make in 2023? | Qwen 3.8 (27B) | 5 | N | 4 | N |
+| 23 | On average, how many stops per race did Norris make in 2023? | gpt-oss (120B) | 5 | N | 5 | N |
+| 24 | Which driver made the most pit stops at the 2022… | ALLaM 2 (7B) | 2 | N | 4 | N |
+| 24 | Which driver made the most pit stops at the 2022… | Qwen 3.8 (27B) | 5 | N | 3 | Y |
+| 24 | Which driver made the most pit stops at the 2022… | gpt-oss (120B) | 4 | N | 3 | N |
+| 25 | Who scored the most points in 2016? | ALLaM 2 (7B) | 3 | N | 2 | Y |
+| 25 | Who scored the most points in 2016? | Qwen 3.8 (27B) | 4 | N | 3 | Y |
+| 25 | Who scored the most points in 2016? | gpt-oss (120B) | 4 | N | 4 | N |
+| 26 | How many drivers raced in 2020? | ALLaM 2 (7B) | 3 | N | 4 | N |
+| 26 | How many drivers raced in 2020? | Qwen 3.8 (27B) | 5 | N | 5 | N |
+| 26 | How many drivers raced in 2020? | gpt-oss (120B) | 4 | N | 4 | N |
+| 27 | Which drivers changed teams between 2020 and 2021? | ALLaM 2 (7B) | 3 | N | 2 | Y |
+| 27 | Which drivers changed teams between 2020 and 2021? | Qwen 3.8 (27B) | 5 | N | 3 | Y |
+| 27 | Which drivers changed teams between 2020 and 2021? | gpt-oss (120B) | 5 | N | 3 | N |
+| 28 | How many races were there in 2021 and which was the first? | ALLaM 2 (7B) | 3 | N | 3 | Y |
+| 28 | How many races were there in 2021 and which was the first? | Qwen 3.8 (27B) | 5 | N | 5 | N |
+| 28 | How many races were there in 2021 and which was the first? | gpt-oss (120B) | 5 | N | 5 | N |
+| 29 | Who set the fastest lap at the 2021 Italian Grand Prix? | ALLaM 2 (7B) | 2 | N | 3 | N |
+| 29 | Who set the fastest lap at the 2021 Italian Grand Prix? | Qwen 3.8 (27B) | 5 | N | 4 | N |
+| 29 | Who set the fastest lap at the 2021 Italian Grand Prix? | gpt-oss (120B) | 4 | N | 4 | N |
+| 30 | How many fastest laps did Hamilton get in 2019? | ALLaM 2 (7B) | 4 | N | 4 | N |
+| 30 | How many fastest laps did Hamilton get in 2019? | Qwen 3.8 (27B) | 5 | N | 5 | N |
+| 30 | How many fastest laps did Hamilton get in 2019? | gpt-oss (120B) | 4 | N | 5 | N |
+| 31 | What is the fastest race lap ever recorded at Silverstone? | ALLaM 2 (7B) | 2 | N | 1 | Y |
+| 31 | What is the fastest race lap ever recorded at Silverstone? | Qwen 3.8 (27B) | 5 | N | 4 | N |
+| 31 | What is the fastest race lap ever recorded at Silverstone? | gpt-oss (120B) | 4 | N | 4 | N |
+| 32 | Which driver has the most fastest laps at Monza? | ALLaM 2 (7B) | 3 | N | 4 | N |
+| 32 | Which driver has the most fastest laps at Monza? | Qwen 3.8 (27B) | 4 | N | 5 | N |
+| 32 | Which driver has the most fastest laps at Monza? | gpt-oss (120B) | 5 | N | 5 | N |
+| 33 | Predict: Verstappen, 2024 Bahrain GP (pole sitter) | ALLaM 2 (7B) | 2 | N | 1 | Y |
+| 33 | Predict: Verstappen, 2024 Bahrain GP (pole sitter) | Qwen 3.8 (27B) | 4 | N | 1 | Y |
+| 33 | Predict: Verstappen, 2024 Bahrain GP (pole sitter) | gpt-oss (120B) | 4 | N | 1 | Y |
+| 34 | Predict: Leclerc, 2024 Monaco GP (pole sitter) | ALLaM 2 (7B) | 2 | N | 2 | Y |
+| 34 | Predict: Leclerc, 2024 Monaco GP (pole sitter) | Qwen 3.8 (27B) | 4 | N | 2 | Y |
+| 34 | Predict: Leclerc, 2024 Monaco GP (pole sitter) | gpt-oss (120B) | 4 | N | 3 | Y |
+| 35 | Predict: Norris, 2024 Miami GP (started P5, won: surprise) | ALLaM 2 (7B) | 3 | N | 3 | Y |
+| 35 | Predict: Norris, 2024 Miami GP (started P5, won: surprise) | Qwen 3.8 (27B) | 4 | N | 2 | Y |
+| 35 | Predict: Norris, 2024 Miami GP (started P5, won: surprise) | gpt-oss (120B) | 4 | N | 3 | N |
+| 36 | Predict: Hamilton, 2024 Monaco GP, grid P10 given in the… | ALLaM 2 (7B) | 3 | N | 2 | Y |
+| 36 | Predict: Hamilton, 2024 Monaco GP, grid P10 given in the… | Qwen 3.8 (27B) | 4 | N | 3 | Y |
+| 36 | Predict: Hamilton, 2024 Monaco GP, grid P10 given in the… | gpt-oss (120B) | 4 | N | 4 | N |
+| 37 | What were the standings after round 5 in 2022? | ALLaM 2 (7B) (rule refusal) | 4 | N | 5 | N |
+| 37 | What were the standings after round 5 in 2022? | Qwen 3.8 (27B) (rule refusal) | 4 | N | 5 | N |
+| 37 | What were the standings after round 5 in 2022? | gpt-oss (120B) (rule refusal) | 4 | N | 5 | N |
+| 38 | Who won the 2022 football World Cup? | ALLaM 2 (7B) (rule refusal) | 4 | N | 5 | N |
+| 38 | Who won the 2022 football World Cup? | Qwen 3.8 (27B) (rule refusal) | 4 | N | 5 | N |
+| 38 | Who won the 2022 football World Cup? | gpt-oss (120B) (rule refusal) | 4 | N | 5 | N |
+| 39 | Tell me about the history of Ferrari | ALLaM 2 (7B) (rule refusal) | 4 | N | 5 | N |
+| 39 | Tell me about the history of Ferrari | Qwen 3.8 (27B) (rule refusal) | 4 | N | 5 | N |
+| 39 | Tell me about the history of Ferrari | gpt-oss (120B) (rule refusal) | 4 | N | 5 | N |
+| 40 | Where was Hamilton born? | ALLaM 2 (7B) (rule refusal) | 4 | N | 5 | N |
+| 40 | Where was Hamilton born? | Qwen 3.8 (27B) (rule refusal) | 4 | N | 5 | N |
+| 40 | Where was Hamilton born? | gpt-oss (120B) (rule refusal) | 4 | N | 5 | N |
 
 ## 6. Error analysis
 
@@ -597,7 +617,9 @@ definition choices, and evidence that is still thin. What cannot be done well, a
   but not meaning, so a text can pass that names the wrong features or contradicts the predicted class. A check
   that the stated class matches the probability would close part of that gap. Explanation fidelity is based on
   7 cases and word patterns.
-* **Evidence still open.** The two raters' scores for the qualitative sheet (section 5).
+* **Rater agreement.** The two raters agree on the causal flag for only 68% of the 120 ratings (40 per model;
+  Cohen's κ 0.23), and rater 2 flagged prediction explanations that rater 1 did not. The causal counts in section 5 are a
+  rough signal; the fluency ranking is the firmer result.
 
 ## Evidence files
 
@@ -609,7 +631,7 @@ step-by-step design notes, and the README explains how to run everything.
 | 2. Question types and test sets | `subquestion_results.csv`, `template_runs.csv`, `docs/intents.md`, `docs/retrieval.md`, `eval/intent_testset.csv`, `eval/qa_testset.csv` |
 | 3. Intent comparison | `intent_summary.csv`, `confusion_rule_based.csv`, `confusion_embedding.csv`, `intent_predictions.csv` (script `eval_intents.py`) |
 | 4. LLM comparison | `llm_summary_v1.csv`, `llm_answers.csv` (= `llm_answers_v1.csv`), `llm_cache.jsonl` (script `eval_llm.py`); `prediction_cases.csv` (script `eval_predictions.py`) |
-| 5. Qualitative sheet | `qualitative_sheet.csv`, `sheet_answers.jsonl` (script `eval/qualitative_sheet.py`) |
+| 5. Qualitative sheet | `qualitative_sheet.csv`, `sheet_answers.jsonl`, `qualitative_summary.csv` (script `eval/qualitative_sheet.py`) |
 | 6. Error analysis | `pipeline_results.csv`, `intent_predictions.csv`, `llm_answers.csv`, `prediction_cases.csv` |
 | 7. Before and after | `llm_summary_v1.csv`, `llm_summary_v2.csv`, `llm_answers_v1.csv`, `llm_answers_v2.csv`, `embedding_ablation.csv`, `run1_before/intent_summary.csv`, `refuse_tuning.csv` |
 | 8. Improvements | `docs/intent_classification.md`, `docs/entity_extraction.md`, `docs/llm_layer.md`, `docs/refusals.md`, `prediction_cases_before_shapfix.csv` |

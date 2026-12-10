@@ -4,7 +4,7 @@ A Formula 1 assistant that answers questions **only from the Milestone 2 Neo4j k
 predicts and explains podium finishes with the **saved Milestone 1 model**. The language model only
 turns retrieved facts into sentences; it never writes Cypher and never fills a gap.
 
-Report: [`docs/report.md`](docs/report.md). Design notes per step are in [`docs/`](docs/).
+Report: [`docs/report.docx`](docs/report.docx) (Word, the final version; [`docs/report.md`](docs/report.md) has the same text). Design notes per step are in [`docs/`](docs/).
 
 ## 1. Setup
 ```

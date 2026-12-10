@@ -7,7 +7,7 @@ Run:  .venv/Scripts/python eval/qualitative_sheet.py              print the item
 Items
   1-32  the 4 sub-questions of each of the 8 question-type intents (app/intents.py)
   33-36 4 prediction cases (from eval/results/prediction_cases.csv, written by eval_predictions.py)
-  37-40 4 out-of-scope questions: rule refusals, identical for every model (scored once)
+  37-40 4 out-of-scope questions: rule refusals, the same text for every model (one row per model)
 Answers
   question items: the few-shot answer from eval/results/llm_answers.csv when that question was in
   the comparison run; otherwise generated once with the SAME prompt (app/answer.py) on the rows of the
@@ -120,8 +120,7 @@ def build(models, generate=False):
                 preds[(r["case"], r["model"])] = r
     rows, missing = [], 0
     for x in its:
-        targets = ["(rule refusal, same for every model)"] if x["kind"] == "refusal" else models
-        for m in targets:
+        for m in models:
             if x["kind"] == "refusal":
                 text, src = "I don't have the knowledge to answer that question.", "rule"
             elif x["kind"] == "prediction":
